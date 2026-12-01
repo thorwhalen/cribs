@@ -96,6 +96,7 @@
 </li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="ai-agents.html">For AI agents</a></li>
 </ul>
 </nav>
 </div>
@@ -214,11 +215,15 @@
 <section id="licence">
 <h2>Licence<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#licence" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#licence'">¶</a></h2>
 <p>MIT.</p>
+</section>
+<section id="for-ai-agents">
+<h2>For AI agents<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#for-ai-agents" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#for-ai-agents'">¶</a></h2>
+<p><a class="reference external" href="https://github.com/thorwhalen/cribs/blob/HEAD/skills/codebreaker/SKILL.md" rel="nofollow noopener"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">skills/codebreaker/SKILL.md</span></code></span><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a> is an agent skill: it tells an AI agent with Python how to break a classical cipher with <code class="docutils literal notranslate"><span class="pre">cribs</span></code>, as the book does it (measure, name the family, attack, check the reading). Copy the folder into an agent’s skills directory (for Claude Code, <code class="docutils literal notranslate"><span class="pre">.claude/skills/</span></code>).</p>
 <p class="epythet-aggregates">This documentation as a single file: <a href="cribs.md">cribs.md</a> (Markdown, for agents).</p>
 
 </section>
 </section>
-<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-01 10:31 UTC from <a href="https://github.com/thorwhalen/cribs/commit/1169d2d0558829d99164fc19ceba30d680459c5a">1169d2d</a> (main) · cribs 0.1.0 · <a href="about-this-build.html">about this build</a></p>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-01 11:07 UTC from <a href="https://github.com/thorwhalen/cribs/commit/53e4c029513ebd4e5ca3d983cb9561938edf1d33">53e4c02</a> (main) · cribs 0.1.1 · <a href="about-this-build.html">about this build</a></p>
 </div></div><aside class="hidden text-sm xl:block" id="right-sidebar">
 <div class="sticky top-16 -mt-10 max-h-[calc(100vh-5rem)] h-full overflow-y-auto pt-6 space-y-2"><p class="font-medium">On this page</p>
 <ul>
@@ -227,6 +232,7 @@
 <li><a :data-current="activeSection === '#where-the-tables-come-from'" class="reference internal" href="#where-the-tables-come-from">Where the tables come from</a></li>
 <li><a :data-current="activeSection === '#tests'" class="reference internal" href="#tests">Tests</a></li>
 <li><a :data-current="activeSection === '#licence'" class="reference internal" href="#licence">Licence</a></li>
+<li><a :data-current="activeSection === '#for-ai-agents'" class="reference internal" href="#for-ai-agents">For AI agents</a></li>
 </ul>
 </div>
 </aside>
@@ -240,7 +246,7 @@
 </div>
 </footer>
 </div>
-<script src="_static/documentation_options.js?v=01f34227"></script>
+<script src="_static/documentation_options.js?v=a58bc63e"></script>
 <script src="_static/doctools.js?v=fd6eb6e6"></script>
 <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
 <script src="_static/clipboard.min.js?v=a7894cd8"></script>

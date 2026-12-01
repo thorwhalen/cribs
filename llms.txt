@@ -17,7 +17,8 @@
 - [cribs.patterns](_autosummary/cribs.patterns.html.md): Guide 06, Cribs and patterns: word shapes, keyword alphabets and dragging a crib.
 - [cribs.scoring](_autosummary/cribs.scoring.html.md): Guide 08, Scoring and hill climbing: how English a text looks, and climbing towards the key.
 - [cribs.transposition](_autosummary/cribs.transposition.html.md): Guide 07, Transposition detective work: every transposition is a list of positions.
-- [About this build](about-this-build.html.md): This documentation was built on &#42;&#42;2026-12-01 10:31 UTC&#42;&#42; from commit &lt;a href="https://github.com/tho...
+- [For AI agents](ai-agents.html.md): &#96;cribs&#96; ships artifacts for coding agents alongside its code. This page lists
+- [About this build](about-this-build.html.md): This documentation was built on &#42;&#42;2026-12-01 11:07 UTC&#42;&#42; from commit &lt;a href="https://github.com/tho...
 
 ## Optional
 
