@@ -73,3 +73,7 @@ pytest -m "not slow"    # the same without hill_crib's 456,976 tries (a few seco
 ## Licence
 
 MIT.
+
+## For AI agents
+
+[`skills/codebreaker/SKILL.md`](skills/codebreaker/SKILL.md) is an agent skill: it tells an AI agent with Python how to break a classical cipher with `cribs`, as the book does it (measure, name the family, attack, check the reading). Copy the folder into an agent's skills directory (for Claude Code, `.claude/skills/`).
