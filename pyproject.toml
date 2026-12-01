@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "cribs"
-version = "0.1.0"
+version = "0.1.1"
 description = "The companion package of a cryptology book for young codebreakers: short functions to break classical ciphers, standard library only."
 readme = "README.md"
 requires-python = ">=3.10"
