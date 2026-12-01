@@ -2,18 +2,16 @@
 
 # About this build
 
-This documentation was built on **2026-12-01 11:07 UTC** from commit <a href="https://github.com/thorwhalen/cribs/commit/53e4c029513ebd4e5ca3d983cb9561938edf1d33"><code>53e4c02</code></a> on branch <code>main</code>, for **cribs 0.1.1** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-01 12:59 UTC** from commit <a href="https://github.com/thorwhalen/cribs/commit/3d6ed2f1f3212eaf4c4535442532c4574ee87aad"><code>3d6ed2f</code></a> on branch <code>main</code>, for **cribs 0.1.2** (from <code>pyproject.toml</code>).
 
-#### WARNING
-The documentation and the package may be misaligned:
-
-- The documented version (0.1.1) is behind the latest release on PyPI (0.1.2): `pip install cribs` gives newer code than these docs describe.
+#### NOTE
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 
 ## Source
 
 |                     |                                                                                                                                                         |
 |---------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/thorwhalen/cribs/commit/53e4c029513ebd4e5ca3d983cb9561938edf1d33"><code>53e4c029513ebd4e5ca3d983cb9561938edf1d33</code></a> |
+| Commit              | <a href="https://github.com/thorwhalen/cribs/commit/3d6ed2f1f3212eaf4c4535442532c4574ee87aad"><code>3d6ed2f1f3212eaf4c4535442532c4574ee87aad</code></a> |
 | Branch              | <code>main</code>                                                                                                                                       |
 | Tags at this commit | none                                                                                                                                                    |
 | Working tree        | clean                                                                                                                                                   |
@@ -24,9 +22,9 @@ The documentation and the package may be misaligned:
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>thorwhalen/cribs</code>                                                              |
-| Run          | <a href="https://github.com/thorwhalen/cribs/actions/runs/46633175698">46633175698</a>     |
+| Run          | <a href="https://github.com/thorwhalen/cribs/actions/runs/46651492657">46651492657</a>     |
 | Ref          | <code>refs/heads/main</code>                                                               |
-| Event commit | <code>53e4c029513ebd4e5ca3d983cb9561938edf1d33</code> (in the history of the built commit) |
+| Event commit | <code>3d6ed2f1f3212eaf4c4535442532c4574ee87aad</code> (in the history of the built commit) |
 
 ## Tools
 
@@ -51,13 +49,13 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/cribs/0.1.2/">0.1.2</a>, newer than the documented version (0.1.1).
+Latest release: <a href="https://pypi.org/project/cribs/0.1.2/">0.1.2</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/cribs && cd cribs
-git checkout 53e4c029513ebd4e5ca3d983cb9561938edf1d33
+git checkout 3d6ed2f1f3212eaf4c4535442532c4574ee87aad
 pip install "epythet==0.2.25"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

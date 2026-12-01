@@ -129,10 +129,10 @@
 <table class="autosummary longtable docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#cribs.basics.caesar" title="cribs.basics.caesar"><code class="xref py py-obj docutils literal notranslate"><span class="pre">caesar</span></code></a>(text, k)</p></td>
-<td><p>Every letter of text moved k places: k to encrypt, -k to decrypt.</p></td>
+<td><p>Every letter moved k places: k to encrypt, -k to decrypt.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#cribs.basics.chunks" title="cribs.basics.chunks"><code class="xref py py-obj docutils literal notranslate"><span class="pre">chunks</span></code></a>(text, n)</p></td>
-<td><p>text cut into pieces of n letters (the last one may be shorter).</p></td>
+<td><p>text cut into pieces of n letters; the last may be shorter.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#cribs.basics.columns" title="cribs.basics.columns"><code class="xref py py-obj docutils literal notranslate"><span class="pre">columns</span></code></a>(text, n)</p></td>
 <td><p>The n columns of text written in rows of n: every n-th letter.</p></td>
@@ -144,7 +144,7 @@
 <td><p>Only the letters of text, in capitals.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#cribs.basics.ngrams" title="cribs.basics.ngrams"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ngrams</span></code></a>(text, n)</p></td>
-<td><p>Every run of n letters in a row: the windows of a sliding window.</p></td>
+<td><p>Every run of n letters in a row: a sliding window.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#cribs.basics.shift" title="cribs.basics.shift"><code class="xref py py-obj docutils literal notranslate"><span class="pre">shift</span></code></a>(letter, k)</p></td>
 <td><p>letter moved k places along the alphabet.</p></td>
@@ -163,12 +163,12 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="cribs.basics.caesar">
 <span class="sig-prename descclassname"><span class="pre">cribs.basics.</span></span><span class="sig-name descname"><span class="pre">caesar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/cribs/basics.html#caesar"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#cribs.basics.caesar" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#cribs.basics.caesar'">¶</a></dt>
-<dd><p>Every letter of text moved k places: k to encrypt, -k to decrypt.</p>
+<dd><p>Every letter moved k places: k to encrypt, -k to decrypt.</p>
 </dd></dl>
 <dl class="py function">
 <dt class="sig sig-object py" id="cribs.basics.chunks">
 <span class="sig-prename descclassname"><span class="pre">cribs.basics.</span></span><span class="sig-name descname"><span class="pre">chunks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/cribs/basics.html#chunks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#cribs.basics.chunks" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#cribs.basics.chunks'">¶</a></dt>
-<dd><p>text cut into pieces of n letters (the last one may be shorter).</p>
+<dd><p>text cut into pieces of n letters; the last may be shorter.</p>
 </dd></dl>
 <dl class="py function">
 <dt class="sig sig-object py" id="cribs.basics.columns">
@@ -188,7 +188,7 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="cribs.basics.ngrams">
 <span class="sig-prename descclassname"><span class="pre">cribs.basics.</span></span><span class="sig-name descname"><span class="pre">ngrams</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/cribs/basics.html#ngrams"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#cribs.basics.ngrams" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#cribs.basics.ngrams'">¶</a></dt>
-<dd><p>Every run of n letters in a row: the windows of a sliding window.</p>
+<dd><p>Every run of n letters in a row: a sliding window.</p>
 </dd></dl>
 <dl class="py function">
 <dt class="sig sig-object py" id="cribs.basics.shift">
@@ -237,7 +237,7 @@
 </div>
 </footer>
 </div>
-<script src="../_static/documentation_options.js?v=a58bc63e"></script>
+<script src="../_static/documentation_options.js?v=92734c54"></script>
 <script src="../_static/doctools.js?v=fd6eb6e6"></script>
 <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
 <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

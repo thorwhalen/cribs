@@ -181,31 +181,33 @@
 <a class="viewcode-back" href="../../_autosummary/cribs.coincidence.html#cribs.vigenere">[docs]</a>
 </span><span id="line-8"><span class="k">def</span><span class="w"> </span><span class="nf">vigenere</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
 </span><span id="line-9"><span class="w">    </span><span class="sd">"""Shift each letter by the key letter under it; the key repeats."""</span>
-</span><span id="line-10">    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">shift</span><span class="p">(</span><span class="n">ch</span><span class="p">,</span> <span class="n">to_number</span><span class="p">(</span><span class="n">k</span><span class="p">))</span> <span class="k">for</span> <span class="n">ch</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">cycle</span><span class="p">(</span><span class="n">key</span><span class="p">)))</span></div>
+</span><span id="line-10">    <span class="n">pairs</span> <span class="o">=</span> <span class="nb">zip</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">cycle</span><span class="p">(</span><span class="n">key</span><span class="p">))</span>
+</span><span id="line-11">    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">shift</span><span class="p">(</span><span class="n">ch</span><span class="p">,</span> <span class="n">to_number</span><span class="p">(</span><span class="n">k</span><span class="p">))</span> <span class="k">for</span> <span class="n">ch</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">)</span></div>
 
-</span><span id="line-11">
 </span><span id="line-12">
+</span><span id="line-13">
 <div class="viewcode-block" id="vigenere_decrypt">
 <a class="viewcode-back" href="../../_autosummary/cribs.coincidence.html#cribs.vigenere_decrypt">[docs]</a>
-</span><span id="line-13"><span class="k">def</span><span class="w"> </span><span class="nf">vigenere_decrypt</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
-</span><span id="line-14"><span class="w">    </span><span class="sd">"""Undo vigenere(text, key): shift back by each key letter."""</span>
-</span><span id="line-15">    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">shift</span><span class="p">(</span><span class="n">ch</span><span class="p">,</span> <span class="o">-</span><span class="n">to_number</span><span class="p">(</span><span class="n">k</span><span class="p">))</span> <span class="k">for</span> <span class="n">ch</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">cycle</span><span class="p">(</span><span class="n">key</span><span class="p">)))</span></div>
+</span><span id="line-14"><span class="k">def</span><span class="w"> </span><span class="nf">vigenere_decrypt</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+</span><span id="line-15"><span class="w">    </span><span class="sd">"""Undo vigenere(text, key): shift back by each key letter."""</span>
+</span><span id="line-16">    <span class="n">pairs</span> <span class="o">=</span> <span class="nb">zip</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">cycle</span><span class="p">(</span><span class="n">key</span><span class="p">))</span>
+</span><span id="line-17">    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">shift</span><span class="p">(</span><span class="n">ch</span><span class="p">,</span> <span class="o">-</span><span class="n">to_number</span><span class="p">(</span><span class="n">k</span><span class="p">))</span> <span class="k">for</span> <span class="n">ch</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">)</span></div>
 
-</span><span id="line-16">
-</span><span id="line-17">
+</span><span id="line-18">
+</span><span id="line-19">
 <div class="viewcode-block" id="average_ioc">
 <a class="viewcode-back" href="../../_autosummary/cribs.coincidence.html#cribs.average_ioc">[docs]</a>
-</span><span id="line-18"><span class="k">def</span><span class="w"> </span><span class="nf">average_ioc</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
-</span><span id="line-19"><span class="w">    </span><span class="sd">"""The average IoC of the n columns: near 0.066 when n is the key length."""</span>
-</span><span id="line-20">    <span class="k">return</span> <span class="n">mean</span><span class="p">(</span><span class="n">ioc</span><span class="p">(</span><span class="n">col</span><span class="p">)</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">columns</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span></div>
+</span><span id="line-20"><span class="k">def</span><span class="w"> </span><span class="nf">average_ioc</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+</span><span id="line-21"><span class="w">    </span><span class="sd">"""The columns' average IoC: near 0.066 when n is the key length."""</span>
+</span><span id="line-22">    <span class="k">return</span> <span class="n">mean</span><span class="p">(</span><span class="n">ioc</span><span class="p">(</span><span class="n">col</span><span class="p">)</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">columns</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span></div>
 
-</span><span id="line-21">
-</span><span id="line-22">
+</span><span id="line-23">
+</span><span id="line-24">
 <div class="viewcode-block" id="friedman">
 <a class="viewcode-back" href="../../_autosummary/cribs.coincidence.html#cribs.friedman">[docs]</a>
-</span><span id="line-23"><span class="k">def</span><span class="w"> </span><span class="nf">friedman</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">english</span><span class="o">=</span><span class="mf">0.066</span><span class="p">,</span> <span class="n">flat</span><span class="o">=</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">26</span><span class="p">):</span>
-</span><span id="line-24"><span class="w">    </span><span class="sd">"""Friedman's rough estimate of a Vigenère key's length."""</span>
-</span><span id="line-25">    <span class="k">return</span> <span class="p">(</span><span class="n">english</span> <span class="o">-</span> <span class="n">flat</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">ioc</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="o">-</span> <span class="n">flat</span><span class="p">)</span></div>
+</span><span id="line-25"><span class="k">def</span><span class="w"> </span><span class="nf">friedman</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">english</span><span class="o">=</span><span class="mf">0.066</span><span class="p">,</span> <span class="n">flat</span><span class="o">=</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">26</span><span class="p">):</span>
+</span><span id="line-26"><span class="w">    </span><span class="sd">"""Friedman's rough estimate of a Vigenère key's length."""</span>
+</span><span id="line-27">    <span class="k">return</span> <span class="p">(</span><span class="n">english</span> <span class="o">-</span> <span class="n">flat</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">ioc</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="o">-</span> <span class="n">flat</span><span class="p">)</span></div>
 
 </span></code></pre></div>
     </div></div>
@@ -220,7 +222,7 @@
 </footer>
     </div>
     
-    <script src="../../_static/documentation_options.js?v=a58bc63e"></script>
+    <script src="../../_static/documentation_options.js?v=92734c54"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>

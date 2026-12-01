@@ -129,37 +129,37 @@
 <table class="autosummary longtable docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#cribs.transposition.block_order" title="cribs.transposition.block_order"><code class="xref py py-obj docutils literal notranslate"><span class="pre">block_order</span></code></a>(n, order)</p></td>
-<td><p>The positions of an n-letter text, each block reordered the same way.</p></td>
+<td><p>The n positions, each block of them reordered the same way.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#cribs.transposition.columnar_order" title="cribs.transposition.columnar_order"><code class="xref py py-obj docutils literal notranslate"><span class="pre">columnar_order</span></code></a>(n, keyword)</p></td>
-<td><p>The positions of an n-letter text, read down the columns in the keyword's order.</p></td>
+<td><p>The n positions, read down the columns in the keyword's order.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#cribs.transposition.contacts" title="cribs.transposition.contacts"><code class="xref py py-obj docutils literal notranslate"><span class="pre">contacts</span></code></a>(text)</p></td>
 <td><p>How many of the commonest English pairs text contains.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#cribs.transposition.key_order" title="cribs.transposition.key_order"><code class="xref py py-obj docutils literal notranslate"><span class="pre">key_order</span></code></a>(keyword)</p></td>
-<td><p>The order a keyword numbers its columns: TIGER gives [3, 2, 1, 4, 0].</p></td>
+<td><p>The order of a keyword's columns: TIGER gives [3, 2, 1, 4, 0].</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#cribs.transposition.pick" title="cribs.transposition.pick"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pick</span></code></a>(text, order)</p></td>
-<td><p>The letters of text, taken in the order of the positions in order.</p></td>
+<td><p>text's letters, taken at the positions listed in order.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#cribs.transposition.rail_order" title="cribs.transposition.rail_order"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rail_order</span></code></a>(n, rails)</p></td>
-<td><p>The positions of an n-letter text, read rail by rail along a zigzag.</p></td>
+<td><p>The n positions, read rail by rail along a zigzag.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#cribs.transposition.unpick" title="cribs.transposition.unpick"><code class="xref py py-obj docutils literal notranslate"><span class="pre">unpick</span></code></a>(text, order)</p></td>
-<td><p>Undo pick: put each letter back at the position it was taken from.</p></td>
+<td><p>Undo pick: put each letter back where it was taken from.</p></td>
 </tr>
 </tbody>
 </table>
 <dl class="py function">
 <dt class="sig sig-object py" id="cribs.transposition.block_order">
 <span class="sig-prename descclassname"><span class="pre">cribs.transposition.</span></span><span class="sig-name descname"><span class="pre">block_order</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/cribs/transposition.html#block_order"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#cribs.transposition.block_order" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#cribs.transposition.block_order'">¶</a></dt>
-<dd><p>The positions of an n-letter text, each block reordered the same way.</p>
+<dd><p>The n positions, each block of them reordered the same way.</p>
 </dd></dl>
 <dl class="py function">
 <dt class="sig sig-object py" id="cribs.transposition.columnar_order">
 <span class="sig-prename descclassname"><span class="pre">cribs.transposition.</span></span><span class="sig-name descname"><span class="pre">columnar_order</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keyword</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/cribs/transposition.html#columnar_order"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#cribs.transposition.columnar_order" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#cribs.transposition.columnar_order'">¶</a></dt>
-<dd><p>The positions of an n-letter text, read down the columns in the keyword’s order.</p>
+<dd><p>The n positions, read down the columns in the keyword’s order.</p>
 </dd></dl>
 <dl class="py function">
 <dt class="sig sig-object py" id="cribs.transposition.contacts">
@@ -169,22 +169,22 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="cribs.transposition.key_order">
 <span class="sig-prename descclassname"><span class="pre">cribs.transposition.</span></span><span class="sig-name descname"><span class="pre">key_order</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">keyword</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/cribs/transposition.html#key_order"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#cribs.transposition.key_order" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#cribs.transposition.key_order'">¶</a></dt>
-<dd><p>The order a keyword numbers its columns: TIGER gives [3, 2, 1, 4, 0].</p>
+<dd><p>The order of a keyword’s columns: TIGER gives [3, 2, 1, 4, 0].</p>
 </dd></dl>
 <dl class="py function">
 <dt class="sig sig-object py" id="cribs.transposition.pick">
 <span class="sig-prename descclassname"><span class="pre">cribs.transposition.</span></span><span class="sig-name descname"><span class="pre">pick</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/cribs/transposition.html#pick"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#cribs.transposition.pick" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#cribs.transposition.pick'">¶</a></dt>
-<dd><p>The letters of text, taken in the order of the positions in order.</p>
+<dd><p>text’s letters, taken at the positions listed in order.</p>
 </dd></dl>
 <dl class="py function">
 <dt class="sig sig-object py" id="cribs.transposition.rail_order">
 <span class="sig-prename descclassname"><span class="pre">cribs.transposition.</span></span><span class="sig-name descname"><span class="pre">rail_order</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rails</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/cribs/transposition.html#rail_order"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#cribs.transposition.rail_order" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#cribs.transposition.rail_order'">¶</a></dt>
-<dd><p>The positions of an n-letter text, read rail by rail along a zigzag.</p>
+<dd><p>The n positions, read rail by rail along a zigzag.</p>
 </dd></dl>
 <dl class="py function">
 <dt class="sig sig-object py" id="cribs.transposition.unpick">
 <span class="sig-prename descclassname"><span class="pre">cribs.transposition.</span></span><span class="sig-name descname"><span class="pre">unpick</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/cribs/transposition.html#unpick"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#cribs.transposition.unpick" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#cribs.transposition.unpick'">¶</a></dt>
-<dd><p>Undo pick: put each letter back at the position it was taken from.</p>
+<dd><p>Undo pick: put each letter back where it was taken from.</p>
 </dd></dl>
 </section>
 </div></div><aside class="hidden text-sm xl:block" id="right-sidebar">
@@ -210,7 +210,7 @@
 </div>
 </footer>
 </div>
-<script src="../_static/documentation_options.js?v=a58bc63e"></script>
+<script src="../_static/documentation_options.js?v=92734c54"></script>
 <script src="../_static/doctools.js?v=fd6eb6e6"></script>
 <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
 <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

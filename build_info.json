@@ -1,32 +1,32 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-01T11:07:55Z",
+  "built_at": "2026-12-01T12:59:56Z",
   "package": {
     "name": "cribs",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "display_name": "cribs",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "53e4c029513ebd4e5ca3d983cb9561938edf1d33",
-    "short_commit": "53e4c02",
+    "commit": "3d6ed2f1f3212eaf4c4535442532c4574ee87aad",
+    "short_commit": "3d6ed2f",
     "branch": "main",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/thorwhalen/cribs",
-    "commit_url": "https://github.com/thorwhalen/cribs/commit/53e4c029513ebd4e5ca3d983cb9561938edf1d33",
+    "commit_url": "https://github.com/thorwhalen/cribs/commit/3d6ed2f1f3212eaf4c4535442532c4574ee87aad",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "thorwhalen/cribs",
-    "sha": "53e4c029513ebd4e5ca3d983cb9561938edf1d33",
+    "sha": "3d6ed2f1f3212eaf4c4535442532c4574ee87aad",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "46633175698",
-    "run_url": "https://github.com/thorwhalen/cribs/actions/runs/46633175698",
+    "run_id": "46651492657",
+    "run_url": "https://github.com/thorwhalen/cribs/actions/runs/46651492657",
     "server_url": "https://github.com"
   },
   "tools": {
@@ -61,15 +61,13 @@
   "pypi": {
     "checked": true,
     "latest": "0.1.2",
-    "relation": "behind",
+    "relation": "same",
     "error": null
   },
-  "reproduce": "git clone https://github.com/thorwhalen/cribs && cd cribs\ngit checkout 53e4c029513ebd4e5ca3d983cb9561938edf1d33\npip install \"epythet==0.2.25\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/thorwhalen/cribs && cd cribs\ngit checkout 3d6ed2f1f3212eaf4c4535442532c4574ee87aad\npip install \"epythet==0.2.25\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
-    "aligned": false,
-    "notes": [
-      "The documented version (0.1.1) is behind the latest release on PyPI (0.1.2): `pip install cribs` gives newer code than these docs describe."
-    ]
+    "aligned": true,
+    "notes": []
   }
 }

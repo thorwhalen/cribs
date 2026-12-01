@@ -1,4 +1,4 @@
-> built 2026-12-01 11:07 UTC from 53e4c02 (main) · cribs 0.1.1. Details: build_info.json
+> built 2026-12-01 12:59 UTC from 3d6ed2f (main) · cribs 0.1.2. Details: build_info.json
 
 # index.html.md
 
@@ -95,25 +95,25 @@ The primer, Python for codebreakers: cutting a text up, cleaning it, and letters
 
 ### Functions
 
-| [`caesar`](_autosummary/cribs.basics.html.md#cribs.basics.caesar)(text, k)        | Every letter of text moved k places: k to encrypt, -k to decrypt.   |
-|-------------------------------------------------------------------------|---------------------------------------------------------------------|
-| [`chunks`](_autosummary/cribs.basics.html.md#cribs.basics.chunks)(text, n)        | text cut into pieces of n letters (the last one may be shorter).    |
-| [`columns`](_autosummary/cribs.basics.html.md#cribs.basics.columns)(text, n)       | The n columns of text written in rows of n: every n-th letter.      |
-| [`grouped`](_autosummary/cribs.basics.html.md#cribs.basics.grouped)(text[, n])     | text in blocks of n, the way ciphertexts are printed.               |
-| [`letters`](_autosummary/cribs.basics.html.md#cribs.basics.letters)(text)          | Only the letters of text, in capitals.                              |
-| [`ngrams`](_autosummary/cribs.basics.html.md#cribs.basics.ngrams)(text, n)        | Every run of n letters in a row: the windows of a sliding window.   |
-| [`shift`](_autosummary/cribs.basics.html.md#cribs.basics.shift)(letter, k)       | letter moved k places along the alphabet.                           |
-| [`show_grid`](_autosummary/cribs.basics.html.md#cribs.basics.show_grid)(text, width) | Print text in rows of width letters.                                |
-| [`to_letter`](_autosummary/cribs.basics.html.md#cribs.basics.to_letter)(number)      | 0=A, 1=B, ..., wrapping round: 26 is A again, -1 is Z.              |
-| [`to_number`](_autosummary/cribs.basics.html.md#cribs.basics.to_number)(letter)      | A=0, B=1, ..., Z=25.                                                |
+| [`caesar`](_autosummary/cribs.basics.html.md#cribs.basics.caesar)(text, k)        | Every letter moved k places: k to encrypt, -k to decrypt.      |
+|-------------------------------------------------------------------------|----------------------------------------------------------------|
+| [`chunks`](_autosummary/cribs.basics.html.md#cribs.basics.chunks)(text, n)        | text cut into pieces of n letters; the last may be shorter.    |
+| [`columns`](_autosummary/cribs.basics.html.md#cribs.basics.columns)(text, n)       | The n columns of text written in rows of n: every n-th letter. |
+| [`grouped`](_autosummary/cribs.basics.html.md#cribs.basics.grouped)(text[, n])     | text in blocks of n, the way ciphertexts are printed.          |
+| [`letters`](_autosummary/cribs.basics.html.md#cribs.basics.letters)(text)          | Only the letters of text, in capitals.                         |
+| [`ngrams`](_autosummary/cribs.basics.html.md#cribs.basics.ngrams)(text, n)        | Every run of n letters in a row: a sliding window.             |
+| [`shift`](_autosummary/cribs.basics.html.md#cribs.basics.shift)(letter, k)       | letter moved k places along the alphabet.                      |
+| [`show_grid`](_autosummary/cribs.basics.html.md#cribs.basics.show_grid)(text, width) | Print text in rows of width letters.                           |
+| [`to_letter`](_autosummary/cribs.basics.html.md#cribs.basics.to_letter)(number)      | 0=A, 1=B, ..., wrapping round: 26 is A again, -1 is Z.         |
+| [`to_number`](_autosummary/cribs.basics.html.md#cribs.basics.to_number)(letter)      | A=0, B=1, ..., Z=25.                                           |
 
 ### cribs.basics.caesar(text, k)
 
-Every letter of text moved k places: k to encrypt, -k to decrypt.
+Every letter moved k places: k to encrypt, -k to decrypt.
 
 ### cribs.basics.chunks(text, n)
 
-text cut into pieces of n letters (the last one may be shorter).
+text cut into pieces of n letters; the last may be shorter.
 
 ### cribs.basics.columns(text, n)
 
@@ -129,7 +129,7 @@ Only the letters of text, in capitals.
 
 ### cribs.basics.ngrams(text, n)
 
-Every run of n letters in a row: the windows of a sliding window.
+Every run of n letters in a row: a sliding window.
 
 ### cribs.basics.shift(letter, k)
 
@@ -156,15 +156,15 @@ Guide 04, Index of coincidence: the Vigenère cipher and how to measure its key 
 
 ### Functions
 
-| [`average_ioc`](_autosummary/cribs.coincidence.html.md#cribs.coincidence.average_ioc)(text, n)            | The average IoC of the n columns: near 0.066 when n is the key length.   |
-|----------------------------------------------------------------------------------|--------------------------------------------------------------------------|
-| [`friedman`](_autosummary/cribs.coincidence.html.md#cribs.coincidence.friedman)(text[, english, flat]) | Friedman's rough estimate of a Vigenère key's length.                    |
-| [`vigenere`](_autosummary/cribs.coincidence.html.md#cribs.coincidence.vigenere)(text, key)             | Shift each letter by the key letter under it; the key repeats.           |
-| [`vigenere_decrypt`](_autosummary/cribs.coincidence.html.md#cribs.coincidence.vigenere_decrypt)(text, key)     | Undo vigenere(text, key): shift back by each key letter.                 |
+| [`average_ioc`](_autosummary/cribs.coincidence.html.md#cribs.coincidence.average_ioc)(text, n)            | The columns' average IoC: near 0.066 when n is the key length.   |
+|----------------------------------------------------------------------------------|------------------------------------------------------------------|
+| [`friedman`](_autosummary/cribs.coincidence.html.md#cribs.coincidence.friedman)(text[, english, flat]) | Friedman's rough estimate of a Vigenère key's length.            |
+| [`vigenere`](_autosummary/cribs.coincidence.html.md#cribs.coincidence.vigenere)(text, key)             | Shift each letter by the key letter under it; the key repeats.   |
+| [`vigenere_decrypt`](_autosummary/cribs.coincidence.html.md#cribs.coincidence.vigenere_decrypt)(text, key)     | Undo vigenere(text, key): shift back by each key letter.         |
 
 ### cribs.coincidence.average_ioc(text, n)
 
-The average IoC of the n columns: near 0.066 when n is the key length.
+The columns’ average IoC: near 0.066 when n is the key length.
 
 ### cribs.coincidence.friedman(text, english=0.066, flat=0.038461538461538464)
 
@@ -199,11 +199,11 @@ Guide 02, Frequency analysis: how English a text’s letter counts look, and sub
 
 ### Functions
 
-| [`best_shift`](_autosummary/cribs.frequency.html.md#cribs.frequency.best_shift)(text)           | The Caesar key whose decryption looks most like English.                      |
-|-----------------------------------------------------------------------------|-------------------------------------------------------------------------------|
-| [`by_frequency`](_autosummary/cribs.frequency.html.md#cribs.frequency.by_frequency)(text)         | The letters of text, commonest first.                                         |
-| [`chi_squared`](_autosummary/cribs.frequency.html.md#cribs.frequency.chi_squared)(text)          | How far text's letter counts are from English's: low means English.           |
-| [`substitute`](_autosummary/cribs.frequency.html.md#cribs.frequency.substitute)(text, old, new) | text with each letter of old swapped for the letter of new in the same place. |
+| [`best_shift`](_autosummary/cribs.frequency.html.md#cribs.frequency.best_shift)(text)           | The Caesar key whose decryption looks most like English.       |
+|-----------------------------------------------------------------------------|----------------------------------------------------------------|
+| [`by_frequency`](_autosummary/cribs.frequency.html.md#cribs.frequency.by_frequency)(text)         | The letters of text, commonest first.                          |
+| [`chi_squared`](_autosummary/cribs.frequency.html.md#cribs.frequency.chi_squared)(text)          | How unlike English the letter counts are: low means English.   |
+| [`substitute`](_autosummary/cribs.frequency.html.md#cribs.frequency.substitute)(text, old, new) | Each letter of old swapped for the letter of new in its place. |
 
 ### cribs.frequency.best_shift(text)
 
@@ -215,11 +215,11 @@ The letters of text, commonest first.
 
 ### cribs.frequency.chi_squared(text)
 
-How far text’s letter counts are from English’s: low means English.
+How unlike English the letter counts are: low means English.
 
 ### cribs.frequency.substitute(text, old, new)
 
-text with each letter of old swapped for the letter of new in the same place.
+Each letter of old swapped for the letter of new in its place.
 
 
 # _autosummary/cribs.html.md
@@ -234,69 +234,69 @@ the names of the modules above it), and every public name is re-exported.
 
 ### Functions
 
-| [`chunks`](_autosummary/cribs.html.md#cribs.chunks)(text, n)                                  | text cut into pieces of n letters (the last one may be shorter).                    |
-|---------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-| [`grouped`](_autosummary/cribs.html.md#cribs.grouped)(text[, n])                               | text in blocks of n, the way ciphertexts are printed.                               |
-| [`show_grid`](_autosummary/cribs.html.md#cribs.show_grid)(text, width)                           | Print text in rows of width letters.                                                |
-| [`columns`](_autosummary/cribs.html.md#cribs.columns)(text, n)                                 | The n columns of text written in rows of n: every n-th letter.                      |
-| [`ngrams`](_autosummary/cribs.html.md#cribs.ngrams)(text, n)                                  | Every run of n letters in a row: the windows of a sliding window.                   |
-| [`letters`](_autosummary/cribs.html.md#cribs.letters)(text)                                    | Only the letters of text, in capitals.                                              |
-| [`to_number`](_autosummary/cribs.html.md#cribs.to_number)(letter)                                | A=0, B=1, ..., Z=25.                                                                |
-| [`to_letter`](_autosummary/cribs.html.md#cribs.to_letter)(number)                                | 0=A, 1=B, ..., wrapping round: 26 is A again, -1 is Z.                              |
-| [`shift`](_autosummary/cribs.html.md#cribs.shift)(letter, k)                                 | letter moved k places along the alphabet.                                           |
-| [`caesar`](_autosummary/cribs.html.md#cribs.caesar)(text, k)                                  | Every letter of text moved k places: k to encrypt, -k to decrypt.                   |
-| [`symbols`](_autosummary/cribs.html.md#cribs.symbols)(text)                                    | Every different symbol in text, in order, spaces and line breaks left out.          |
-| [`divisors`](_autosummary/cribs.html.md#cribs.divisors)(n)                                      | The whole numbers from 2 to n that divide n exactly.                                |
-| [`ioc`](_autosummary/cribs.html.md#cribs.ioc)(text)                                        | The index of coincidence: the chance two letters picked at random match.            |
-| [`doubled_pairs`](_autosummary/cribs.html.md#cribs.doubled_pairs)(text)                              | How many of the pairs AB CD EF .                                                    |
-| [`bars`](_autosummary/cribs.html.md#cribs.bars)(text)                                       | A bar chart of the letter counts, one row per letter.                               |
-| [`clues`](_autosummary/cribs.html.md#cribs.clues)(text)                                      | The clues of Guide 01, measured.                                                    |
-| [`chi_squared`](_autosummary/cribs.html.md#cribs.chi_squared)(text)                                | How far text's letter counts are from English's: low means English.                 |
-| [`best_shift`](_autosummary/cribs.html.md#cribs.best_shift)(text)                                 | The Caesar key whose decryption looks most like English.                            |
-| [`substitute`](_autosummary/cribs.html.md#cribs.substitute)(text, old, new)                       | text with each letter of old swapped for the letter of new in the same place.       |
-| [`by_frequency`](_autosummary/cribs.html.md#cribs.by_frequency)(text)                               | The letters of text, commonest first.                                               |
-| [`affine`](_autosummary/cribs.html.md#cribs.affine)(text, a, b)                               | The affine cipher: each letter x becomes a\*x + b, mod 26.                          |
-| [`affine_decrypt`](_autosummary/cribs.html.md#cribs.affine_decrypt)(text, a, b)                       | Undo affine(text, a, b): itself an affine cipher, with a's inverse.                 |
-| [`affine_keys`](_autosummary/cribs.html.md#cribs.affine_keys)()                                    | All 312 affine keys (a, b): a must share no factor with 26.                         |
-| [`vigenere`](_autosummary/cribs.html.md#cribs.vigenere)(text, key)                              | Shift each letter by the key letter under it; the key repeats.                      |
-| [`vigenere_decrypt`](_autosummary/cribs.html.md#cribs.vigenere_decrypt)(text, key)                      | Undo vigenere(text, key): shift back by each key letter.                            |
-| [`average_ioc`](_autosummary/cribs.html.md#cribs.average_ioc)(text, n)                             | The average IoC of the n columns: near 0.066 when n is the key length.              |
-| [`friedman`](_autosummary/cribs.html.md#cribs.friedman)(text[, english, flat])                  | Friedman's rough estimate of a Vigenère key's length.                               |
-| [`where`](_autosummary/cribs.html.md#cribs.where)(text, piece)                               | Every position where piece starts in text (counting from 0).                        |
-| [`repeats`](_autosummary/cribs.html.md#cribs.repeats)(text[, n])                               | Each run of n letters seen more than once, with where it starts.                    |
-| [`gaps`](_autosummary/cribs.html.md#cribs.gaps)(text[, n])                                  | The distances between neighbouring copies of each repeat.                           |
-| [`factor_table`](_autosummary/cribs.html.md#cribs.factor_table)(gaps[, largest])                    | For each d from 2 to largest, how many of the gaps d divides.                       |
-| [`find_key`](_autosummary/cribs.html.md#cribs.find_key)(text, n)                                | A Vigenère key of length n: each column solved as a Caesar cipher.                  |
-| [`beaufort`](_autosummary/cribs.html.md#cribs.beaufort)(text, key)                              | Beaufort: key minus letter.                                                         |
-| [`autokey_decrypt`](_autosummary/cribs.html.md#cribs.autokey_decrypt)(text, primer)                    | Undo vigenere(plain, primer + plain): the key grows from the message itself.        |
-| [`pattern`](_autosummary/cribs.html.md#cribs.pattern)(word)                                    | The shape of a word: THAT is ABCA, LETTER is ABCCBD.                                |
-| [`candidates`](_autosummary/cribs.html.md#cribs.candidates)(cipher_word, words)                   | The words with the same pattern as cipher_word.                                     |
-| [`keyword_alphabet`](_autosummary/cribs.html.md#cribs.keyword_alphabet)(keyword)                        | A cipher alphabet from a keyword: its letters once, then on from its last letter.   |
-| [`drag`](_autosummary/cribs.html.md#cribs.drag)(text, crib)                                 | The key fragment the crib gives at every position of a Vigenère text.               |
-| [`stacked_pairs`](_autosummary/cribs.html.md#cribs.stacked_pairs)(crib, width)                       | The pairs a columnar transposition of this width puts side by side.                 |
-| [`pick`](_autosummary/cribs.html.md#cribs.pick)(text, order)                                | The letters of text, taken in the order of the positions in order.                  |
-| [`unpick`](_autosummary/cribs.html.md#cribs.unpick)(text, order)                              | Undo pick: put each letter back at the position it was taken from.                  |
-| [`key_order`](_autosummary/cribs.html.md#cribs.key_order)(keyword)                               | The order a keyword numbers its columns: TIGER gives [3, 2, 1, 4, 0].               |
-| [`rail_order`](_autosummary/cribs.html.md#cribs.rail_order)(n, rails)                             | The positions of an n-letter text, read rail by rail along a zigzag.                |
-| [`columnar_order`](_autosummary/cribs.html.md#cribs.columnar_order)(n, keyword)                       | The positions of an n-letter text, read down the columns in the keyword's order.    |
-| [`block_order`](_autosummary/cribs.html.md#cribs.block_order)(n, order)                            | The positions of an n-letter text, each block reordered the same way.               |
-| [`contacts`](_autosummary/cribs.html.md#cribs.contacts)(text)                                   | How many of the commonest English pairs text contains.                              |
-| [`make_scores`](_autosummary/cribs.html.md#cribs.make_scores)(sample_text[, n])                    | log10 of each n-gram's share of sample_text, and the floor for unseen ones.         |
-| [`fitness`](_autosummary/cribs.html.md#cribs.fitness)(text)                                    | How English text looks: the sum of its quadgrams' scores (closer to 0 is better).   |
-| [`swapped`](_autosummary/cribs.html.md#cribs.swapped)(key)                                     | key with two of its letters, picked at random, swapped.                             |
-| [`uphill`](_autosummary/cribs.html.md#cribs.uphill)(change, progress)                         | Hill climbing's rule: keep a new key only if it scores better.                      |
-| [`annealing`](_autosummary/cribs.html.md#cribs.annealing)(change, progress[, hot, cold])         | Simulated annealing's rule: sometimes keep a worse key, less often as it cools.     |
-| [`climb`](_autosummary/cribs.html.md#cribs.climb)(text, decrypt, key[, accept, move, steps]) | Change the key a little, again and again, keeping the changes accept allows.        |
-| [`square`](_autosummary/cribs.html.md#cribs.square)([keyword])                                | A 5x5 square as 25 letters: the keyword's letters once, then the rest; no J.        |
-| [`polybius`](_autosummary/cribs.html.md#cribs.polybius)(text[, sq])                             | Each letter as its row and column in the square, 1 to 5.                            |
-| [`row_col`](_autosummary/cribs.html.md#cribs.row_col)(letter, sq)                              | Where letter sits in the square: (row, column), counting from 0.                    |
-| [`cell`](_autosummary/cribs.html.md#cribs.cell)(row, col, sq)                               | The letter at (row, col) of the square, wrapping round at the edges.                |
-| [`playfair_pair`](_autosummary/cribs.html.md#cribs.playfair_pair)(a, b, sq[, step])                  | One pair through Playfair's three rules: step 1 encrypts, -1 decrypts.              |
-| [`playfair`](_autosummary/cribs.html.md#cribs.playfair)(text, sq[, step])                       | Playfair on a whole text, pair by pair: step=-1 decrypts.                           |
-| [`playfair_ready`](_autosummary/cribs.html.md#cribs.playfair_ready)(text)                             | Letters only, J as I, an X between doubled letters in a pair, an X to make it even. |
-| [`hill`](_autosummary/cribs.html.md#cribs.hill)(text, key)                                  | The 2x2 Hill cipher with key (a, b, c, d), pair by pair.                            |
-| [`hill_inverse`](_autosummary/cribs.html.md#cribs.hill_inverse)(key)                                | The key that undoes hill(text, key).                                                |
-| [`hill_crib`](_autosummary/cribs.html.md#cribs.hill_crib)(plain, cipher)                         | Every Hill key that turns the 4-letter crib plain into cipher.                      |
+| [`chunks`](_autosummary/cribs.html.md#cribs.chunks)(text, n)                                  | text cut into pieces of n letters; the last may be shorter.    |
+|---------------------------------------------------------------------------------------------------|----------------------------------------------------------------|
+| [`grouped`](_autosummary/cribs.html.md#cribs.grouped)(text[, n])                               | text in blocks of n, the way ciphertexts are printed.          |
+| [`show_grid`](_autosummary/cribs.html.md#cribs.show_grid)(text, width)                           | Print text in rows of width letters.                           |
+| [`columns`](_autosummary/cribs.html.md#cribs.columns)(text, n)                                 | The n columns of text written in rows of n: every n-th letter. |
+| [`ngrams`](_autosummary/cribs.html.md#cribs.ngrams)(text, n)                                  | Every run of n letters in a row: a sliding window.             |
+| [`letters`](_autosummary/cribs.html.md#cribs.letters)(text)                                    | Only the letters of text, in capitals.                         |
+| [`to_number`](_autosummary/cribs.html.md#cribs.to_number)(letter)                                | A=0, B=1, ..., Z=25.                                           |
+| [`to_letter`](_autosummary/cribs.html.md#cribs.to_letter)(number)                                | 0=A, 1=B, ..., wrapping round: 26 is A again, -1 is Z.         |
+| [`shift`](_autosummary/cribs.html.md#cribs.shift)(letter, k)                                 | letter moved k places along the alphabet.                      |
+| [`caesar`](_autosummary/cribs.html.md#cribs.caesar)(text, k)                                  | Every letter moved k places: k to encrypt, -k to decrypt.      |
+| [`symbols`](_autosummary/cribs.html.md#cribs.symbols)(text)                                    | Every different symbol in text, in order, spaces left out.     |
+| [`divisors`](_autosummary/cribs.html.md#cribs.divisors)(n)                                      | The whole numbers from 2 to n that divide n exactly.           |
+| [`ioc`](_autosummary/cribs.html.md#cribs.ioc)(text)                                        | Index of coincidence: the chance two random letters match.     |
+| [`doubled_pairs`](_autosummary/cribs.html.md#cribs.doubled_pairs)(text)                              | How many of the pairs AB CD EF .                               |
+| [`bars`](_autosummary/cribs.html.md#cribs.bars)(text)                                       | A bar chart of the letter counts, one row per letter.          |
+| [`clues`](_autosummary/cribs.html.md#cribs.clues)(text)                                      | The clues of Guide 01, measured.                               |
+| [`chi_squared`](_autosummary/cribs.html.md#cribs.chi_squared)(text)                                | How unlike English the letter counts are: low means English.   |
+| [`best_shift`](_autosummary/cribs.html.md#cribs.best_shift)(text)                                 | The Caesar key whose decryption looks most like English.       |
+| [`substitute`](_autosummary/cribs.html.md#cribs.substitute)(text, old, new)                       | Each letter of old swapped for the letter of new in its place. |
+| [`by_frequency`](_autosummary/cribs.html.md#cribs.by_frequency)(text)                               | The letters of text, commonest first.                          |
+| [`affine`](_autosummary/cribs.html.md#cribs.affine)(text, a, b)                               | The affine cipher: each letter x becomes a\*x + b, mod 26.     |
+| [`affine_decrypt`](_autosummary/cribs.html.md#cribs.affine_decrypt)(text, a, b)                       | Undo affine(text, a, b): an affine cipher with a's inverse.    |
+| [`affine_keys`](_autosummary/cribs.html.md#cribs.affine_keys)()                                    | All 312 affine keys (a, b): a must share no factor with 26.    |
+| [`vigenere`](_autosummary/cribs.html.md#cribs.vigenere)(text, key)                              | Shift each letter by the key letter under it; the key repeats. |
+| [`vigenere_decrypt`](_autosummary/cribs.html.md#cribs.vigenere_decrypt)(text, key)                      | Undo vigenere(text, key): shift back by each key letter.       |
+| [`average_ioc`](_autosummary/cribs.html.md#cribs.average_ioc)(text, n)                             | The columns' average IoC: near 0.066 when n is the key length. |
+| [`friedman`](_autosummary/cribs.html.md#cribs.friedman)(text[, english, flat])                  | Friedman's rough estimate of a Vigenère key's length.          |
+| [`where`](_autosummary/cribs.html.md#cribs.where)(text, piece)                               | Every position where piece starts in text (counting from 0).   |
+| [`repeats`](_autosummary/cribs.html.md#cribs.repeats)(text[, n])                               | Every n-letter run seen more than once, with where it starts.  |
+| [`gaps`](_autosummary/cribs.html.md#cribs.gaps)(text[, n])                                  | The distances between neighbouring copies of each repeat.      |
+| [`factor_table`](_autosummary/cribs.html.md#cribs.factor_table)(gaps[, largest])                    | For each d from 2 to largest, how many of the gaps d divides.  |
+| [`find_key`](_autosummary/cribs.html.md#cribs.find_key)(text, n)                                | A Vigenère key of length n: each column solved as a Caesar.    |
+| [`beaufort`](_autosummary/cribs.html.md#cribs.beaufort)(text, key)                              | Beaufort: key minus letter, which both encrypts and decrypts.  |
+| [`autokey_decrypt`](_autosummary/cribs.html.md#cribs.autokey_decrypt)(text, primer)                    | Undo autokey: the key is primer + plain, the message itself.   |
+| [`pattern`](_autosummary/cribs.html.md#cribs.pattern)(word)                                    | The shape of a word: THAT is ABCA, LETTER is ABCCBD.           |
+| [`candidates`](_autosummary/cribs.html.md#cribs.candidates)(cipher_word, words)                   | The words with the same pattern as cipher_word.                |
+| [`keyword_alphabet`](_autosummary/cribs.html.md#cribs.keyword_alphabet)(keyword)                        | The keyword's letters once, then on from its last letter.      |
+| [`drag`](_autosummary/cribs.html.md#cribs.drag)(text, crib)                                 | The key fragment the crib gives at each place in the text.     |
+| [`stacked_pairs`](_autosummary/cribs.html.md#cribs.stacked_pairs)(crib, width)                       | The pairs that end up side by side in columns of this width.   |
+| [`pick`](_autosummary/cribs.html.md#cribs.pick)(text, order)                                | text's letters, taken at the positions listed in order.        |
+| [`unpick`](_autosummary/cribs.html.md#cribs.unpick)(text, order)                              | Undo pick: put each letter back where it was taken from.       |
+| [`key_order`](_autosummary/cribs.html.md#cribs.key_order)(keyword)                               | The order of a keyword's columns: TIGER gives [3, 2, 1, 4, 0]. |
+| [`rail_order`](_autosummary/cribs.html.md#cribs.rail_order)(n, rails)                             | The n positions, read rail by rail along a zigzag.             |
+| [`columnar_order`](_autosummary/cribs.html.md#cribs.columnar_order)(n, keyword)                       | The n positions, read down the columns in the keyword's order. |
+| [`block_order`](_autosummary/cribs.html.md#cribs.block_order)(n, order)                            | The n positions, each block of them reordered the same way.    |
+| [`contacts`](_autosummary/cribs.html.md#cribs.contacts)(text)                                   | How many of the commonest English pairs text contains.         |
+| [`make_scores`](_autosummary/cribs.html.md#cribs.make_scores)(sample_text[, n])                    | log10 of each n-gram's share, and a floor for unseen n-grams.  |
+| [`fitness`](_autosummary/cribs.html.md#cribs.fitness)(text)                                    | Its quadgram scores added up: the nearer 0, the more English.  |
+| [`swapped`](_autosummary/cribs.html.md#cribs.swapped)(key)                                     | key with two of its letters, picked at random, swapped.        |
+| [`uphill`](_autosummary/cribs.html.md#cribs.uphill)(change, progress)                         | Hill climbing's rule: keep a new key only if it scores better. |
+| [`annealing`](_autosummary/cribs.html.md#cribs.annealing)(change, progress[, hot, cold])         | Annealing: sometimes keep a worse key, less often as it cools. |
+| [`climb`](_autosummary/cribs.html.md#cribs.climb)(text, decrypt, key[, accept, move, steps]) | Change the key bit by bit, keeping the changes accept allows.  |
+| [`square`](_autosummary/cribs.html.md#cribs.square)([keyword])                                | A 5x5 square as 25 letters: the keyword, then the rest; no J.  |
+| [`polybius`](_autosummary/cribs.html.md#cribs.polybius)(text[, sq])                             | Each letter as its row and column in the square, 1 to 5.       |
+| [`row_col`](_autosummary/cribs.html.md#cribs.row_col)(letter, sq)                              | Where letter is in the square: (row, column), counting from 0. |
+| [`cell`](_autosummary/cribs.html.md#cribs.cell)(row, col, sq)                               | The letter at (row, col) of the square, wrapping at the edges. |
+| [`playfair_pair`](_autosummary/cribs.html.md#cribs.playfair_pair)(a, b, sq[, step])                  | A pair through Playfair's rules: step 1 encrypts, -1 decrypts. |
+| [`playfair`](_autosummary/cribs.html.md#cribs.playfair)(text, sq[, step])                       | Playfair on a whole text, pair by pair: step=-1 decrypts.      |
+| [`playfair_ready`](_autosummary/cribs.html.md#cribs.playfair_ready)(text)                             | Letters only, J as I, X splitting doubles, X to make it even.  |
+| [`hill`](_autosummary/cribs.html.md#cribs.hill)(text, key)                                  | The 2x2 Hill cipher with key (a, b, c, d), pair by pair.       |
+| [`hill_inverse`](_autosummary/cribs.html.md#cribs.hill_inverse)(key)                                | The key that undoes hill(text, key).                           |
+| [`hill_crib`](_autosummary/cribs.html.md#cribs.hill_crib)(plain, cipher)                         | Every Hill key that turns the 4-letter crib plain into cipher. |
 
 ### cribs.affine(text, a, b)
 
@@ -304,7 +304,7 @@ The affine cipher: each letter x becomes a\*x + b, mod 26.
 
 ### cribs.affine_decrypt(text, a, b)
 
-Undo affine(text, a, b): itself an affine cipher, with a’s inverse.
+Undo affine(text, a, b): an affine cipher with a’s inverse.
 
 ### cribs.affine_keys()
 
@@ -312,15 +312,15 @@ All 312 affine keys (a, b): a must share no factor with 26.
 
 ### cribs.annealing(change, progress, hot=30, cold=0.3)
 
-Simulated annealing’s rule: sometimes keep a worse key, less often as it cools.
+Annealing: sometimes keep a worse key, less often as it cools.
 
 ### cribs.autokey_decrypt(text, primer)
 
-Undo vigenere(plain, primer + plain): the key grows from the message itself.
+Undo autokey: the key is primer + plain, the message itself.
 
 ### cribs.average_ioc(text, n)
 
-The average IoC of the n columns: near 0.066 when n is the key length.
+The columns’ average IoC: near 0.066 when n is the key length.
 
 ### cribs.bars(text)
 
@@ -328,7 +328,7 @@ A bar chart of the letter counts, one row per letter.
 
 ### cribs.beaufort(text, key)
 
-Beaufort: key minus letter. The same function encrypts and decrypts.
+Beaufort: key minus letter, which both encrypts and decrypts.
 
 ### cribs.best_shift(text)
 
@@ -336,7 +336,7 @@ The Caesar key whose decryption looks most like English.
 
 ### cribs.block_order(n, order)
 
-The positions of an n-letter text, each block reordered the same way.
+The n positions, each block of them reordered the same way.
 
 ### cribs.by_frequency(text)
 
@@ -344,7 +344,7 @@ The letters of text, commonest first.
 
 ### cribs.caesar(text, k)
 
-Every letter of text moved k places: k to encrypt, -k to decrypt.
+Every letter moved k places: k to encrypt, -k to decrypt.
 
 ### cribs.candidates(cipher_word, words)
 
@@ -352,19 +352,19 @@ The words with the same pattern as cipher_word.
 
 ### cribs.cell(row, col, sq)
 
-The letter at (row, col) of the square, wrapping round at the edges.
+The letter at (row, col) of the square, wrapping at the edges.
 
 ### cribs.chi_squared(text)
 
-How far text’s letter counts are from English’s: low means English.
+How unlike English the letter counts are: low means English.
 
 ### cribs.chunks(text, n)
 
-text cut into pieces of n letters (the last one may be shorter).
+text cut into pieces of n letters; the last may be shorter.
 
 ### cribs.climb(text, decrypt, key, accept=<function uphill>, move=<function swapped>, steps=4000)
 
-Change the key a little, again and again, keeping the changes accept allows.
+Change the key bit by bit, keeping the changes accept allows.
 
 ### cribs.clues(text)
 
@@ -372,7 +372,7 @@ The clues of Guide 01, measured.
 
 ### cribs.columnar_order(n, keyword)
 
-The positions of an n-letter text, read down the columns in the keyword’s order.
+The n positions, read down the columns in the keyword’s order.
 
 ### cribs.columns(text, n)
 
@@ -392,7 +392,7 @@ How many of the pairs AB CD EF … are one letter twice.
 
 ### cribs.drag(text, crib)
 
-The key fragment the crib gives at every position of a Vigenère text.
+The key fragment the crib gives at each place in the text.
 
 ### cribs.factor_table(gaps, largest=12)
 
@@ -400,11 +400,11 @@ For each d from 2 to largest, how many of the gaps d divides.
 
 ### cribs.find_key(text, n)
 
-A Vigenère key of length n: each column solved as a Caesar cipher.
+A Vigenère key of length n: each column solved as a Caesar.
 
 ### cribs.fitness(text)
 
-How English text looks: the sum of its quadgrams’ scores (closer to 0 is better).
+Its quadgram scores added up: the nearer 0, the more English.
 
 ### cribs.friedman(text, english=0.066, flat=0.038461538461538464)
 
@@ -432,15 +432,15 @@ The key that undoes hill(text, key).
 
 ### cribs.ioc(text)
 
-The index of coincidence: the chance two letters picked at random match.
+Index of coincidence: the chance two random letters match.
 
 ### cribs.key_order(keyword)
 
-The order a keyword numbers its columns: TIGER gives [3, 2, 1, 4, 0].
+The order of a keyword’s columns: TIGER gives [3, 2, 1, 4, 0].
 
 ### cribs.keyword_alphabet(keyword)
 
-A cipher alphabet from a keyword: its letters once, then on from its last letter.
+The keyword’s letters once, then on from its last letter.
 
 ### cribs.letters(text)
 
@@ -448,11 +448,11 @@ Only the letters of text, in capitals.
 
 ### cribs.make_scores(sample_text, n=4)
 
-log10 of each n-gram’s share of sample_text, and the floor for unseen ones.
+log10 of each n-gram’s share, and a floor for unseen n-grams.
 
 ### cribs.ngrams(text, n)
 
-Every run of n letters in a row: the windows of a sliding window.
+Every run of n letters in a row: a sliding window.
 
 ### cribs.pattern(word)
 
@@ -460,7 +460,7 @@ The shape of a word: THAT is ABCA, LETTER is ABCCBD.
 
 ### cribs.pick(text, order)
 
-The letters of text, taken in the order of the positions in order.
+text’s letters, taken at the positions listed in order.
 
 ### cribs.playfair(text, sq, step=1)
 
@@ -468,11 +468,11 @@ Playfair on a whole text, pair by pair: step=-1 decrypts.
 
 ### cribs.playfair_pair(a, b, sq, step=1)
 
-One pair through Playfair’s three rules: step 1 encrypts, -1 decrypts.
+A pair through Playfair’s rules: step 1 encrypts, -1 decrypts.
 
 ### cribs.playfair_ready(text)
 
-Letters only, J as I, an X between doubled letters in a pair, an X to make it even.
+Letters only, J as I, X splitting doubles, X to make it even.
 
 ### cribs.polybius(text, sq='ABCDEFGHIKLMNOPQRSTUVWXYZ')
 
@@ -480,15 +480,15 @@ Each letter as its row and column in the square, 1 to 5.
 
 ### cribs.rail_order(n, rails)
 
-The positions of an n-letter text, read rail by rail along a zigzag.
+The n positions, read rail by rail along a zigzag.
 
 ### cribs.repeats(text, n=3)
 
-Each run of n letters seen more than once, with where it starts.
+Every n-letter run seen more than once, with where it starts.
 
 ### cribs.row_col(letter, sq)
 
-Where letter sits in the square: (row, column), counting from 0.
+Where letter is in the square: (row, column), counting from 0.
 
 ### cribs.shift(letter, k)
 
@@ -500,15 +500,15 @@ Print text in rows of width letters.
 
 ### cribs.square(keyword='')
 
-A 5x5 square as 25 letters: the keyword’s letters once, then the rest; no J.
+A 5x5 square as 25 letters: the keyword, then the rest; no J.
 
 ### cribs.stacked_pairs(crib, width)
 
-The pairs a columnar transposition of this width puts side by side.
+The pairs that end up side by side in columns of this width.
 
 ### cribs.substitute(text, old, new)
 
-text with each letter of old swapped for the letter of new in the same place.
+Each letter of old swapped for the letter of new in its place.
 
 ### cribs.swapped(key)
 
@@ -516,7 +516,7 @@ key with two of its letters, picked at random, swapped.
 
 ### cribs.symbols(text)
 
-Every different symbol in text, in order, spaces and line breaks left out.
+Every different symbol in text, in order, spaces left out.
 
 ### cribs.to_letter(number)
 
@@ -528,7 +528,7 @@ A=0, B=1, …, Z=25.
 
 ### cribs.unpick(text, order)
 
-Undo pick: put each letter back at the position it was taken from.
+Undo pick: put each letter back where it was taken from.
 
 ### cribs.uphill(change, progress)
 
@@ -568,10 +568,10 @@ Guide 03, Keys and brute force: the affine cipher, and trying every key.
 
 ### Functions
 
-| [`affine`](_autosummary/cribs.keys.html.md#cribs.keys.affine)(text, a, b)         | The affine cipher: each letter x becomes a\*x + b, mod 26.          |
-|-----------------------------------------------------------------------------|---------------------------------------------------------------------|
-| [`affine_decrypt`](_autosummary/cribs.keys.html.md#cribs.keys.affine_decrypt)(text, a, b) | Undo affine(text, a, b): itself an affine cipher, with a's inverse. |
-| [`affine_keys`](_autosummary/cribs.keys.html.md#cribs.keys.affine_keys)()              | All 312 affine keys (a, b): a must share no factor with 26.         |
+| [`affine`](_autosummary/cribs.keys.html.md#cribs.keys.affine)(text, a, b)         | The affine cipher: each letter x becomes a\*x + b, mod 26.   |
+|-----------------------------------------------------------------------------|--------------------------------------------------------------|
+| [`affine_decrypt`](_autosummary/cribs.keys.html.md#cribs.keys.affine_decrypt)(text, a, b) | Undo affine(text, a, b): an affine cipher with a's inverse.  |
+| [`affine_keys`](_autosummary/cribs.keys.html.md#cribs.keys.affine_keys)()              | All 312 affine keys (a, b): a must share no factor with 26.  |
 
 ### cribs.keys.affine(text, a, b)
 
@@ -579,7 +579,7 @@ The affine cipher: each letter x becomes a\*x + b, mod 26.
 
 ### cribs.keys.affine_decrypt(text, a, b)
 
-Undo affine(text, a, b): itself an affine cipher, with a’s inverse.
+Undo affine(text, a, b): an affine cipher with a’s inverse.
 
 ### cribs.keys.affine_keys()
 
@@ -594,21 +594,21 @@ Guide 09, Two letters at a time: Polybius and Playfair squares, and the Hill cip
 
 ### Functions
 
-| [`cell`](_autosummary/cribs.pairs.html.md#cribs.pairs.cell)(row, col, sq)              | The letter at (row, col) of the square, wrapping round at the edges.                |
-|----------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-| [`hill`](_autosummary/cribs.pairs.html.md#cribs.pairs.hill)(text, key)                 | The 2x2 Hill cipher with key (a, b, c, d), pair by pair.                            |
-| [`hill_crib`](_autosummary/cribs.pairs.html.md#cribs.pairs.hill_crib)(plain, cipher)        | Every Hill key that turns the 4-letter crib plain into cipher.                      |
-| [`hill_inverse`](_autosummary/cribs.pairs.html.md#cribs.pairs.hill_inverse)(key)               | The key that undoes hill(text, key).                                                |
-| [`playfair`](_autosummary/cribs.pairs.html.md#cribs.pairs.playfair)(text, sq[, step])      | Playfair on a whole text, pair by pair: step=-1 decrypts.                           |
-| [`playfair_pair`](_autosummary/cribs.pairs.html.md#cribs.pairs.playfair_pair)(a, b, sq[, step]) | One pair through Playfair's three rules: step 1 encrypts, -1 decrypts.              |
-| [`playfair_ready`](_autosummary/cribs.pairs.html.md#cribs.pairs.playfair_ready)(text)            | Letters only, J as I, an X between doubled letters in a pair, an X to make it even. |
-| [`polybius`](_autosummary/cribs.pairs.html.md#cribs.pairs.polybius)(text[, sq])            | Each letter as its row and column in the square, 1 to 5.                            |
-| [`row_col`](_autosummary/cribs.pairs.html.md#cribs.pairs.row_col)(letter, sq)             | Where letter sits in the square: (row, column), counting from 0.                    |
-| [`square`](_autosummary/cribs.pairs.html.md#cribs.pairs.square)([keyword])               | A 5x5 square as 25 letters: the keyword's letters once, then the rest; no J.        |
+| [`cell`](_autosummary/cribs.pairs.html.md#cribs.pairs.cell)(row, col, sq)              | The letter at (row, col) of the square, wrapping at the edges.   |
+|----------------------------------------------------------------------------------|------------------------------------------------------------------|
+| [`hill`](_autosummary/cribs.pairs.html.md#cribs.pairs.hill)(text, key)                 | The 2x2 Hill cipher with key (a, b, c, d), pair by pair.         |
+| [`hill_crib`](_autosummary/cribs.pairs.html.md#cribs.pairs.hill_crib)(plain, cipher)        | Every Hill key that turns the 4-letter crib plain into cipher.   |
+| [`hill_inverse`](_autosummary/cribs.pairs.html.md#cribs.pairs.hill_inverse)(key)               | The key that undoes hill(text, key).                             |
+| [`playfair`](_autosummary/cribs.pairs.html.md#cribs.pairs.playfair)(text, sq[, step])      | Playfair on a whole text, pair by pair: step=-1 decrypts.        |
+| [`playfair_pair`](_autosummary/cribs.pairs.html.md#cribs.pairs.playfair_pair)(a, b, sq[, step]) | A pair through Playfair's rules: step 1 encrypts, -1 decrypts.   |
+| [`playfair_ready`](_autosummary/cribs.pairs.html.md#cribs.pairs.playfair_ready)(text)            | Letters only, J as I, X splitting doubles, X to make it even.    |
+| [`polybius`](_autosummary/cribs.pairs.html.md#cribs.pairs.polybius)(text[, sq])            | Each letter as its row and column in the square, 1 to 5.         |
+| [`row_col`](_autosummary/cribs.pairs.html.md#cribs.pairs.row_col)(letter, sq)             | Where letter is in the square: (row, column), counting from 0.   |
+| [`square`](_autosummary/cribs.pairs.html.md#cribs.pairs.square)([keyword])               | A 5x5 square as 25 letters: the keyword, then the rest; no J.    |
 
 ### cribs.pairs.cell(row, col, sq)
 
-The letter at (row, col) of the square, wrapping round at the edges.
+The letter at (row, col) of the square, wrapping at the edges.
 
 ### cribs.pairs.hill(text, key)
 
@@ -628,11 +628,11 @@ Playfair on a whole text, pair by pair: step=-1 decrypts.
 
 ### cribs.pairs.playfair_pair(a, b, sq, step=1)
 
-One pair through Playfair’s three rules: step 1 encrypts, -1 decrypts.
+A pair through Playfair’s rules: step 1 encrypts, -1 decrypts.
 
 ### cribs.pairs.playfair_ready(text)
 
-Letters only, J as I, an X between doubled letters in a pair, an X to make it even.
+Letters only, J as I, X splitting doubles, X to make it even.
 
 ### cribs.pairs.polybius(text, sq='ABCDEFGHIKLMNOPQRSTUVWXYZ')
 
@@ -640,11 +640,11 @@ Each letter as its row and column in the square, 1 to 5.
 
 ### cribs.pairs.row_col(letter, sq)
 
-Where letter sits in the square: (row, column), counting from 0.
+Where letter is in the square: (row, column), counting from 0.
 
 ### cribs.pairs.square(keyword='')
 
-A 5x5 square as 25 letters: the keyword’s letters once, then the rest; no J.
+A 5x5 square as 25 letters: the keyword, then the rest; no J.
 
 
 # _autosummary/cribs.patterns.html.md
@@ -655,12 +655,12 @@ Guide 06, Cribs and patterns: word shapes, keyword alphabets and dragging a crib
 
 ### Functions
 
-| [`candidates`](_autosummary/cribs.patterns.html.md#cribs.patterns.candidates)(cipher_word, words)   | The words with the same pattern as cipher_word.                                   |
-|-----------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
-| [`drag`](_autosummary/cribs.patterns.html.md#cribs.patterns.drag)(text, crib)                 | The key fragment the crib gives at every position of a Vigenère text.             |
-| [`keyword_alphabet`](_autosummary/cribs.patterns.html.md#cribs.patterns.keyword_alphabet)(keyword)        | A cipher alphabet from a keyword: its letters once, then on from its last letter. |
-| [`pattern`](_autosummary/cribs.patterns.html.md#cribs.patterns.pattern)(word)                    | The shape of a word: THAT is ABCA, LETTER is ABCCBD.                              |
-| [`stacked_pairs`](_autosummary/cribs.patterns.html.md#cribs.patterns.stacked_pairs)(crib, width)       | The pairs a columnar transposition of this width puts side by side.               |
+| [`candidates`](_autosummary/cribs.patterns.html.md#cribs.patterns.candidates)(cipher_word, words)   | The words with the same pattern as cipher_word.              |
+|-----------------------------------------------------------------------------------|--------------------------------------------------------------|
+| [`drag`](_autosummary/cribs.patterns.html.md#cribs.patterns.drag)(text, crib)                 | The key fragment the crib gives at each place in the text.   |
+| [`keyword_alphabet`](_autosummary/cribs.patterns.html.md#cribs.patterns.keyword_alphabet)(keyword)        | The keyword's letters once, then on from its last letter.    |
+| [`pattern`](_autosummary/cribs.patterns.html.md#cribs.patterns.pattern)(word)                    | The shape of a word: THAT is ABCA, LETTER is ABCCBD.         |
+| [`stacked_pairs`](_autosummary/cribs.patterns.html.md#cribs.patterns.stacked_pairs)(crib, width)       | The pairs that end up side by side in columns of this width. |
 
 ### cribs.patterns.candidates(cipher_word, words)
 
@@ -668,11 +668,11 @@ The words with the same pattern as cipher_word.
 
 ### cribs.patterns.drag(text, crib)
 
-The key fragment the crib gives at every position of a Vigenère text.
+The key fragment the crib gives at each place in the text.
 
 ### cribs.patterns.keyword_alphabet(keyword)
 
-A cipher alphabet from a keyword: its letters once, then on from its last letter.
+The keyword’s letters once, then on from its last letter.
 
 ### cribs.patterns.pattern(word)
 
@@ -680,7 +680,7 @@ The shape of a word: THAT is ABCA, LETTER is ABCCBD.
 
 ### cribs.patterns.stacked_pairs(crib, width)
 
-The pairs a columnar transposition of this width puts side by side.
+The pairs that end up side by side in columns of this width.
 
 
 # _autosummary/cribs.scoring.html.md
@@ -691,29 +691,29 @@ Guide 08, Scoring and hill climbing: how English a text looks, and climbing towa
 
 ### Functions
 
-| [`annealing`](_autosummary/cribs.scoring.html.md#cribs.scoring.annealing)(change, progress[, hot, cold])         | Simulated annealing's rule: sometimes keep a worse key, less often as it cools.   |
-|---------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
-| [`climb`](_autosummary/cribs.scoring.html.md#cribs.scoring.climb)(text, decrypt, key[, accept, move, steps]) | Change the key a little, again and again, keeping the changes accept allows.      |
-| [`fitness`](_autosummary/cribs.scoring.html.md#cribs.scoring.fitness)(text)                                    | How English text looks: the sum of its quadgrams' scores (closer to 0 is better). |
-| [`make_scores`](_autosummary/cribs.scoring.html.md#cribs.scoring.make_scores)(sample_text[, n])                    | log10 of each n-gram's share of sample_text, and the floor for unseen ones.       |
-| [`swapped`](_autosummary/cribs.scoring.html.md#cribs.scoring.swapped)(key)                                     | key with two of its letters, picked at random, swapped.                           |
-| [`uphill`](_autosummary/cribs.scoring.html.md#cribs.scoring.uphill)(change, progress)                         | Hill climbing's rule: keep a new key only if it scores better.                    |
+| [`annealing`](_autosummary/cribs.scoring.html.md#cribs.scoring.annealing)(change, progress[, hot, cold])         | Annealing: sometimes keep a worse key, less often as it cools.   |
+|---------------------------------------------------------------------------------------------------|------------------------------------------------------------------|
+| [`climb`](_autosummary/cribs.scoring.html.md#cribs.scoring.climb)(text, decrypt, key[, accept, move, steps]) | Change the key bit by bit, keeping the changes accept allows.    |
+| [`fitness`](_autosummary/cribs.scoring.html.md#cribs.scoring.fitness)(text)                                    | Its quadgram scores added up: the nearer 0, the more English.    |
+| [`make_scores`](_autosummary/cribs.scoring.html.md#cribs.scoring.make_scores)(sample_text[, n])                    | log10 of each n-gram's share, and a floor for unseen n-grams.    |
+| [`swapped`](_autosummary/cribs.scoring.html.md#cribs.scoring.swapped)(key)                                     | key with two of its letters, picked at random, swapped.          |
+| [`uphill`](_autosummary/cribs.scoring.html.md#cribs.scoring.uphill)(change, progress)                         | Hill climbing's rule: keep a new key only if it scores better.   |
 
 ### cribs.scoring.annealing(change, progress, hot=30, cold=0.3)
 
-Simulated annealing’s rule: sometimes keep a worse key, less often as it cools.
+Annealing: sometimes keep a worse key, less often as it cools.
 
 ### cribs.scoring.climb(text, decrypt, key, accept=<function uphill>, move=<function swapped>, steps=4000)
 
-Change the key a little, again and again, keeping the changes accept allows.
+Change the key bit by bit, keeping the changes accept allows.
 
 ### cribs.scoring.fitness(text)
 
-How English text looks: the sum of its quadgrams’ scores (closer to 0 is better).
+Its quadgram scores added up: the nearer 0, the more English.
 
 ### cribs.scoring.make_scores(sample_text, n=4)
 
-log10 of each n-gram’s share of sample_text, and the floor for unseen ones.
+log10 of each n-gram’s share, and a floor for unseen n-grams.
 
 ### cribs.scoring.random() → x in the interval [0, 1).
 
@@ -734,22 +734,22 @@ Guide 07, Transposition detective work: every transposition is a list of positio
 
 ### Functions
 
-| [`block_order`](_autosummary/cribs.transposition.html.md#cribs.transposition.block_order)(n, order)      | The positions of an n-letter text, each block reordered the same way.            |
-|-----------------------------------------------------------------------------|----------------------------------------------------------------------------------|
-| [`columnar_order`](_autosummary/cribs.transposition.html.md#cribs.transposition.columnar_order)(n, keyword) | The positions of an n-letter text, read down the columns in the keyword's order. |
-| [`contacts`](_autosummary/cribs.transposition.html.md#cribs.transposition.contacts)(text)             | How many of the commonest English pairs text contains.                           |
-| [`key_order`](_autosummary/cribs.transposition.html.md#cribs.transposition.key_order)(keyword)         | The order a keyword numbers its columns: TIGER gives [3, 2, 1, 4, 0].            |
-| [`pick`](_autosummary/cribs.transposition.html.md#cribs.transposition.pick)(text, order)          | The letters of text, taken in the order of the positions in order.               |
-| [`rail_order`](_autosummary/cribs.transposition.html.md#cribs.transposition.rail_order)(n, rails)       | The positions of an n-letter text, read rail by rail along a zigzag.             |
-| [`unpick`](_autosummary/cribs.transposition.html.md#cribs.transposition.unpick)(text, order)        | Undo pick: put each letter back at the position it was taken from.               |
+| [`block_order`](_autosummary/cribs.transposition.html.md#cribs.transposition.block_order)(n, order)      | The n positions, each block of them reordered the same way.    |
+|-----------------------------------------------------------------------------|----------------------------------------------------------------|
+| [`columnar_order`](_autosummary/cribs.transposition.html.md#cribs.transposition.columnar_order)(n, keyword) | The n positions, read down the columns in the keyword's order. |
+| [`contacts`](_autosummary/cribs.transposition.html.md#cribs.transposition.contacts)(text)             | How many of the commonest English pairs text contains.         |
+| [`key_order`](_autosummary/cribs.transposition.html.md#cribs.transposition.key_order)(keyword)         | The order of a keyword's columns: TIGER gives [3, 2, 1, 4, 0]. |
+| [`pick`](_autosummary/cribs.transposition.html.md#cribs.transposition.pick)(text, order)          | text's letters, taken at the positions listed in order.        |
+| [`rail_order`](_autosummary/cribs.transposition.html.md#cribs.transposition.rail_order)(n, rails)       | The n positions, read rail by rail along a zigzag.             |
+| [`unpick`](_autosummary/cribs.transposition.html.md#cribs.transposition.unpick)(text, order)        | Undo pick: put each letter back where it was taken from.       |
 
 ### cribs.transposition.block_order(n, order)
 
-The positions of an n-letter text, each block reordered the same way.
+The n positions, each block of them reordered the same way.
 
 ### cribs.transposition.columnar_order(n, keyword)
 
-The positions of an n-letter text, read down the columns in the keyword’s order.
+The n positions, read down the columns in the keyword’s order.
 
 ### cribs.transposition.contacts(text)
 
@@ -757,19 +757,19 @@ How many of the commonest English pairs text contains.
 
 ### cribs.transposition.key_order(keyword)
 
-The order a keyword numbers its columns: TIGER gives [3, 2, 1, 4, 0].
+The order of a keyword’s columns: TIGER gives [3, 2, 1, 4, 0].
 
 ### cribs.transposition.pick(text, order)
 
-The letters of text, taken in the order of the positions in order.
+text’s letters, taken at the positions listed in order.
 
 ### cribs.transposition.rail_order(n, rails)
 
-The positions of an n-letter text, read rail by rail along a zigzag.
+The n positions, read rail by rail along a zigzag.
 
 ### cribs.transposition.unpick(text, order)
 
-Undo pick: put each letter back at the position it was taken from.
+Undo pick: put each letter back where it was taken from.
 
 
 # about-this-build.html.md
@@ -778,18 +778,16 @@ Undo pick: put each letter back at the position it was taken from.
 
 # About this build
 
-This documentation was built on **2026-12-01 11:07 UTC** from commit <a href="https://github.com/thorwhalen/cribs/commit/53e4c029513ebd4e5ca3d983cb9561938edf1d33"><code>53e4c02</code></a> on branch <code>main</code>, for **cribs 0.1.1** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-01 12:59 UTC** from commit <a href="https://github.com/thorwhalen/cribs/commit/3d6ed2f1f3212eaf4c4535442532c4574ee87aad"><code>3d6ed2f</code></a> on branch <code>main</code>, for **cribs 0.1.2** (from <code>pyproject.toml</code>).
 
-#### WARNING
-The documentation and the package may be misaligned:
-
-- The documented version (0.1.1) is behind the latest release on PyPI (0.1.2): `pip install cribs` gives newer code than these docs describe.
+#### NOTE
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 
 ## Source
 
 |                     |                                                                                                                                                         |
 |---------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/thorwhalen/cribs/commit/53e4c029513ebd4e5ca3d983cb9561938edf1d33"><code>53e4c029513ebd4e5ca3d983cb9561938edf1d33</code></a> |
+| Commit              | <a href="https://github.com/thorwhalen/cribs/commit/3d6ed2f1f3212eaf4c4535442532c4574ee87aad"><code>3d6ed2f1f3212eaf4c4535442532c4574ee87aad</code></a> |
 | Branch              | <code>main</code>                                                                                                                                       |
 | Tags at this commit | none                                                                                                                                                    |
 | Working tree        | clean                                                                                                                                                   |
@@ -800,9 +798,9 @@ The documentation and the package may be misaligned:
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>thorwhalen/cribs</code>                                                              |
-| Run          | <a href="https://github.com/thorwhalen/cribs/actions/runs/46633175698">46633175698</a>     |
+| Run          | <a href="https://github.com/thorwhalen/cribs/actions/runs/46651492657">46651492657</a>     |
 | Ref          | <code>refs/heads/main</code>                                                               |
-| Event commit | <code>53e4c029513ebd4e5ca3d983cb9561938edf1d33</code> (in the history of the built commit) |
+| Event commit | <code>3d6ed2f1f3212eaf4c4535442532c4574ee87aad</code> (in the history of the built commit) |
 
 ## Tools
 
@@ -827,13 +825,13 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/cribs/0.1.2/">0.1.2</a>, newer than the documented version (0.1.1).
+Latest release: <a href="https://pypi.org/project/cribs/0.1.2/">0.1.2</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/cribs && cd cribs
-git checkout 53e4c029513ebd4e5ca3d983cb9561938edf1d33
+git checkout 3d6ed2f1f3212eaf4c4535442532c4574ee87aad
 pip install "epythet==0.2.25"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

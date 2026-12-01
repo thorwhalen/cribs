@@ -129,16 +129,16 @@
 <table class="autosummary longtable docutils align-default">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#cribs.scoring.annealing" title="cribs.scoring.annealing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">annealing</span></code></a>(change, progress[, hot, cold])</p></td>
-<td><p>Simulated annealing's rule: sometimes keep a worse key, less often as it cools.</p></td>
+<td><p>Annealing: sometimes keep a worse key, less often as it cools.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#cribs.scoring.climb" title="cribs.scoring.climb"><code class="xref py py-obj docutils literal notranslate"><span class="pre">climb</span></code></a>(text, decrypt, key[, accept, move, steps])</p></td>
-<td><p>Change the key a little, again and again, keeping the changes accept allows.</p></td>
+<td><p>Change the key bit by bit, keeping the changes accept allows.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#cribs.scoring.fitness" title="cribs.scoring.fitness"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fitness</span></code></a>(text)</p></td>
-<td><p>How English text looks: the sum of its quadgrams' scores (closer to 0 is better).</p></td>
+<td><p>Its quadgram scores added up: the nearer 0, the more English.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#cribs.scoring.make_scores" title="cribs.scoring.make_scores"><code class="xref py py-obj docutils literal notranslate"><span class="pre">make_scores</span></code></a>(sample_text[, n])</p></td>
-<td><p>log10 of each n-gram's share of sample_text, and the floor for unseen ones.</p></td>
+<td><p>log10 of each n-gram's share, and a floor for unseen n-grams.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#cribs.scoring.swapped" title="cribs.scoring.swapped"><code class="xref py py-obj docutils literal notranslate"><span class="pre">swapped</span></code></a>(key)</p></td>
 <td><p>key with two of its letters, picked at random, swapped.</p></td>
@@ -151,22 +151,22 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="cribs.scoring.annealing">
 <span class="sig-prename descclassname"><span class="pre">cribs.scoring.</span></span><span class="sig-name descname"><span class="pre">annealing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">change</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">progress</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.3</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/cribs/scoring.html#annealing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#cribs.scoring.annealing" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#cribs.scoring.annealing'">¶</a></dt>
-<dd><p>Simulated annealing’s rule: sometimes keep a worse key, less often as it cools.</p>
+<dd><p>Annealing: sometimes keep a worse key, less often as it cools.</p>
 </dd></dl>
 <dl class="py function">
 <dt class="sig sig-object py" id="cribs.scoring.climb">
 <span class="sig-prename descclassname"><span class="pre">cribs.scoring.</span></span><span class="sig-name descname"><span class="pre">climb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decrypt</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accept</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">uphill&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">move</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">swapped&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4000</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/cribs/scoring.html#climb"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#cribs.scoring.climb" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#cribs.scoring.climb'">¶</a></dt>
-<dd><p>Change the key a little, again and again, keeping the changes accept allows.</p>
+<dd><p>Change the key bit by bit, keeping the changes accept allows.</p>
 </dd></dl>
 <dl class="py function">
 <dt class="sig sig-object py" id="cribs.scoring.fitness">
 <span class="sig-prename descclassname"><span class="pre">cribs.scoring.</span></span><span class="sig-name descname"><span class="pre">fitness</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/cribs/scoring.html#fitness"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#cribs.scoring.fitness" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#cribs.scoring.fitness'">¶</a></dt>
-<dd><p>How English text looks: the sum of its quadgrams’ scores (closer to 0 is better).</p>
+<dd><p>Its quadgram scores added up: the nearer 0, the more English.</p>
 </dd></dl>
 <dl class="py function">
 <dt class="sig sig-object py" id="cribs.scoring.make_scores">
 <span class="sig-prename descclassname"><span class="pre">cribs.scoring.</span></span><span class="sig-name descname"><span class="pre">make_scores</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sample_text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/cribs/scoring.html#make_scores"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#cribs.scoring.make_scores" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#cribs.scoring.make_scores'">¶</a></dt>
-<dd><p>log10 of each n-gram’s share of sample_text, and the floor for unseen ones.</p>
+<dd><p>log10 of each n-gram’s share, and a floor for unseen n-grams.</p>
 </dd></dl>
 <dl class="py function">
 <dt class="sig sig-object py" id="cribs.scoring.random">
@@ -206,7 +206,7 @@
 </div>
 </footer>
 </div>
-<script src="../_static/documentation_options.js?v=a58bc63e"></script>
+<script src="../_static/documentation_options.js?v=92734c54"></script>
 <script src="../_static/doctools.js?v=fd6eb6e6"></script>
 <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
 <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

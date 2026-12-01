@@ -188,7 +188,7 @@
 <div class="viewcode-block" id="affine_decrypt">
 <a class="viewcode-back" href="../../_autosummary/cribs.keys.html#cribs.affine_decrypt">[docs]</a>
 </span><span id="line-13"><span class="k">def</span><span class="w"> </span><span class="nf">affine_decrypt</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
-</span><span id="line-14"><span class="w">    </span><span class="sd">"""Undo affine(text, a, b): itself an affine cipher, with a's inverse."""</span>
+</span><span id="line-14"><span class="w">    </span><span class="sd">"""Undo affine(text, a, b): an affine cipher with a's inverse."""</span>
 </span><span id="line-15">    <span class="n">inv</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">26</span><span class="p">)</span>
 </span><span id="line-16">    <span class="k">return</span> <span class="n">affine</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">inv</span><span class="p">,</span> <span class="o">-</span><span class="n">inv</span> <span class="o">*</span> <span class="n">b</span><span class="p">)</span></div>
 
@@ -198,7 +198,8 @@
 <a class="viewcode-back" href="../../_autosummary/cribs.keys.html#cribs.affine_keys">[docs]</a>
 </span><span id="line-19"><span class="k">def</span><span class="w"> </span><span class="nf">affine_keys</span><span class="p">():</span>
 </span><span id="line-20"><span class="w">    </span><span class="sd">"""All 312 affine keys (a, b): a must share no factor with 26."""</span>
-</span><span id="line-21">    <span class="k">return</span> <span class="p">[(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">product</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">26</span><span class="p">),</span> <span class="n">repeat</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="k">if</span> <span class="n">gcd</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mi">26</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span></div>
+</span><span id="line-21">    <span class="n">pairs</span> <span class="o">=</span> <span class="n">product</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">26</span><span class="p">),</span> <span class="n">repeat</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</span><span id="line-22">    <span class="k">return</span> <span class="p">[(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">pairs</span> <span class="k">if</span> <span class="n">gcd</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mi">26</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span></div>
 
 </span></code></pre></div>
     </div></div>
@@ -213,7 +214,7 @@
 </footer>
     </div>
     
-    <script src="../../_static/documentation_options.js?v=a58bc63e"></script>
+    <script src="../../_static/documentation_options.js?v=92734c54"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
