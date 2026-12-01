@@ -38,7 +38,9 @@ BOOKS = {
     1874: "The Railway Children (Nesbit)",
     2852: "The Hound of the Baskervilles (Doyle)",
 }
-MIRROR = "https://gutenberg.pglaf.org"  # www.gutenberg.org often refuses scripted downloads
+MIRROR = (
+    "https://gutenberg.pglaf.org"  # www.gutenberg.org often refuses scripted downloads
+)
 PATH = "/cache/epub/{id}/pg{id}.txt"
 OUT = Path(__file__).resolve().parent.parent / "cribs" / "data"
 MIN_QUADGRAM_COUNT = 2
@@ -51,7 +53,9 @@ def fetch(book_id: int, folder: Path, *, mirror: str = MIRROR) -> str:
     path = folder / f"pg{book_id}.txt"
     if not path.exists():
         url = mirror + PATH.format(id=book_id)
-        request = urllib.request.Request(url, headers={"User-Agent": "cribs data build"})
+        request = urllib.request.Request(
+            url, headers={"User-Agent": "cribs data build"}
+        )
         with urllib.request.urlopen(request, timeout=60) as response:
             path.write_bytes(response.read())
     raw = path.read_text(encoding="utf-8", errors="ignore")
@@ -90,7 +94,9 @@ def write_tables(quadgrams: Counter, words: Counter, *, out: Path = OUT) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("folder", type=Path, help="where the novels are downloaded and kept")
+    parser.add_argument(
+        "folder", type=Path, help="where the novels are downloaded and kept"
+    )
     parser.add_argument("--mirror", default=MIRROR)
     args = parser.parse_args()
     args.folder.mkdir(parents=True, exist_ok=True)

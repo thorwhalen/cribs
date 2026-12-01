@@ -58,6 +58,13 @@ exclude = [
     "scrap",
 ]
 
+[tool.ruff.format]
+# The book prints this source exactly as written (its line breaks are part of the lesson),
+# so CI's formatter must leave the package alone.
+exclude = [
+    "cribs/*.py",
+]
+
 [tool.ruff.lint]
 select = [
     "D100",
