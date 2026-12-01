@@ -256,8 +256,9 @@ MAX_BODY_LINES = 7
 
 
 def _body_lines(fn):
-    """Lines of fn's body, its docstring left out."""
-    tree = ast.parse(inspect.getsource(fn)).body[0]
+    """Lines of fn's body, its docstring left out (read from its module's syntax tree)."""
+    module = ast.parse(inspect.getsource(inspect.getmodule(fn)))
+    tree = next(n for n in module.body if isinstance(n, ast.FunctionDef) and n.name == fn.__name__)
     body = tree.body[1:] if ast.get_docstring(tree) else tree.body
     return body[-1].end_lineno - body[0].lineno + 1
 
