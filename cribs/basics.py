@@ -5,7 +5,7 @@ ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 
 def chunks(text, n):
-    """text cut into pieces of n letters (the last one may be shorter)."""
+    """text cut into pieces of n letters; the last may be shorter."""
     return [text[i:i + n] for i in range(0, len(text), n)]
 
 
@@ -26,7 +26,7 @@ def columns(text, n):
 
 
 def ngrams(text, n):
-    """Every run of n letters in a row: the windows of a sliding window."""
+    """Every run of n letters in a row: a sliding window."""
     return [text[i:i + n] for i in range(len(text) - n + 1)]
 
 
@@ -51,5 +51,5 @@ def shift(letter, k):
 
 
 def caesar(text, k):
-    """Every letter of text moved k places: k to encrypt, -k to decrypt."""
+    """Every letter moved k places: k to encrypt, -k to decrypt."""
     return "".join(shift(ch, k) for ch in text)

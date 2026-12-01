@@ -15,16 +15,19 @@ def candidates(cipher_word, words):
 
 
 def keyword_alphabet(keyword):
-    """A cipher alphabet from a keyword: its letters once, then on from its last letter."""
+    """The keyword's letters once, then on from its last letter."""
     rest = ALPHABET.index(keyword[-1]) + 1
-    return "".join(dict.fromkeys(keyword + ALPHABET[rest:] + ALPHABET[:rest]))
+    order = keyword + ALPHABET[rest:] + ALPHABET[:rest]
+    return "".join(dict.fromkeys(order))
 
 
 def drag(text, crib):
-    """The key fragment the crib gives at every position of a Vigenère text."""
-    return [vigenere_decrypt(text[i:i + len(crib)], crib) for i in range(len(text) - len(crib) + 1)]
+    """The key fragment the crib gives at each place in the text."""
+    n = len(crib)
+    return [vigenere_decrypt(text[i:i + n], crib)
+            for i in range(len(text) - n + 1)]
 
 
 def stacked_pairs(crib, width):
-    """The pairs a columnar transposition of this width puts side by side."""
+    """The pairs that end up side by side in columns of this width."""
     return [a + b for a, b in zip(crib, crib[width:])]

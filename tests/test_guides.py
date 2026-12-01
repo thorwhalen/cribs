@@ -8,6 +8,7 @@ import ast
 import inspect
 import random
 from itertools import permutations
+from pathlib import Path
 
 import pytest
 
@@ -275,3 +276,21 @@ def test_every_function_is_short():
 def test_every_name_is_exported_once():
     assert len(cribs.__all__) == len(set(cribs.__all__)) == 68
     assert all(hasattr(cribs, n) for n in cribs.__all__)
+
+
+# --- the house rule: lines a reader can copy -------------------------------------------------
+
+MAX_LINE = 72  # the book prints each function's source; longer lines wrap in its PDF and break a paste
+
+
+def test_every_printed_line_is_short():
+    """Every line of a function or a table the book spells out is at most MAX_LINE characters."""
+    long = []
+    for path in sorted(Path(cribs.__file__).parent.glob("*.py")):
+        if path.name in ("__init__.py", "data.py"):  # never printed: the book imports these
+            continue
+        lines = path.read_text(encoding="utf-8").splitlines()
+        for node in ast.parse("\n".join(lines)).body:
+            if isinstance(node, (ast.FunctionDef, ast.Assign)):
+                long += [f"{path.name}:{i + 1}" for i in range(node.lineno - 1, node.end_lineno) if len(lines[i]) > MAX_LINE]
+    assert long == []
