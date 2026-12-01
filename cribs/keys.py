@@ -11,11 +11,12 @@ def affine(text, a, b):
 
 
 def affine_decrypt(text, a, b):
-    """Undo affine(text, a, b): itself an affine cipher, with a's inverse."""
+    """Undo affine(text, a, b): an affine cipher with a's inverse."""
     inv = pow(a, -1, 26)
     return affine(text, inv, -inv * b)
 
 
 def affine_keys():
     """All 312 affine keys (a, b): a must share no factor with 26."""
-    return [(a, b) for a, b in product(range(26), repeat=2) if gcd(a, 26) == 1]
+    pairs = product(range(26), repeat=2)
+    return [(a, b) for a, b in pairs if gcd(a, 26) == 1]

@@ -5,7 +5,7 @@ from cribs import letters
 
 
 def symbols(text):
-    """Every different symbol in text, in order, spaces and line breaks left out."""
+    """Every different symbol in text, in order, spaces left out."""
     return "".join(sorted(set("".join(text.split()))))
 
 
@@ -15,9 +15,10 @@ def divisors(n):
 
 
 def ioc(text):
-    """The index of coincidence: the chance two letters picked at random match."""
+    """Index of coincidence: the chance two random letters match."""
     n = len(text)
-    return sum(f * (f - 1) for f in Counter(text).values()) / (n * (n - 1))
+    matches = sum(f * (f - 1) for f in Counter(text).values())
+    return matches / (n * (n - 1))
 
 
 def doubled_pairs(text):
@@ -34,6 +35,9 @@ def bars(text):
 def clues(text):
     """The clues of Guide 01, measured."""
     t = letters(text)
-    return {"symbols": symbols(text), "length": len(t), "divisors": divisors(len(t)),
-            "commonest": Counter(t).most_common(6), "ioc": round(ioc(t), 3),
+    return {"symbols": symbols(text),
+            "length": len(t),
+            "divisors": divisors(len(t)),
+            "commonest": Counter(t).most_common(6),
+            "ioc": round(ioc(t), 3),
             "doubled pairs": doubled_pairs(t)}

@@ -7,14 +7,15 @@ from cribs import FLOOR, QUADGRAMS, ngrams
 
 
 def make_scores(sample_text, n=4):
-    """log10 of each n-gram's share of sample_text, and the floor for unseen ones."""
+    """log10 of each n-gram's share, and a floor for unseen n-grams."""
     counts = Counter(ngrams(sample_text, n))
     total = sum(counts.values())
-    return {g: log10(c / total) for g, c in counts.items()}, log10(0.1 / total)
+    scores = {g: log10(c / total) for g, c in counts.items()}
+    return scores, log10(0.1 / total)
 
 
 def fitness(text):
-    """How English text looks: the sum of its quadgrams' scores (closer to 0 is better)."""
+    """Its quadgram scores added up: the nearer 0, the more English."""
     return sum(QUADGRAMS.get(q, FLOOR) for q in ngrams(text, 4))
 
 
@@ -30,13 +31,13 @@ def uphill(change, progress):
 
 
 def annealing(change, progress, hot=30, cold=0.3):
-    """Simulated annealing's rule: sometimes keep a worse key, less often as it cools."""
+    """Annealing: sometimes keep a worse key, less often as it cools."""
     temperature = hot * (cold / hot) ** progress
     return change > 0 or random() < 10 ** (change / temperature)
 
 
 def climb(text, decrypt, key, accept=uphill, move=swapped, steps=4000):
-    """Change the key a little, again and again, keeping the changes accept allows."""
+    """Change the key bit by bit, keeping the changes accept allows."""
     best = fitness(decrypt(text, key))
     for step in range(steps):
         new = move(key)
