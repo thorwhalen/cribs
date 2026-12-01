@@ -1,0 +1,21 @@
+# cribs
+
+> The companion package of a cryptology book for young codebreakers: short functions to break classical ciphers, standard library only.
+
+
+## Pages in this subsection
+
+- [cribs](cribs.html.md): cribs: the companion package of &#42;Cryptanalysis guides for young codebreakers&#42;.
+- [cribs.basics](cribs.basics.html.md): The primer, Python for codebreakers: cutting a text up, cleaning it, and letters as numbers.
+- [cribs.coincidence](cribs.coincidence.html.md): Guide 04, Index of coincidence: the Vigenère cipher and how to measure its key length.
+- [cribs.data](cribs.data.html.md): The two tables that come with cribs, read once on import (the book does not spell this out).
+- [cribs.frequency](cribs.frequency.html.md): Guide 02, Frequency analysis: how English a text’s letter counts look, and substitution.
+- [cribs.keys](cribs.keys.html.md): Guide 03, Keys and brute force: the affine cipher, and trying every key.
+- [cribs.pairs](cribs.pairs.html.md): Guide 09, Two letters at a time: Polybius and Playfair squares, and the Hill cipher.
+- [cribs.patterns](cribs.patterns.html.md): Guide 06, Cribs and patterns: word shapes, keyword alphabets and dragging a crib.
+- [cribs.scoring](cribs.scoring.html.md): Guide 08, Scoring and hill climbing: how English a text looks, and climbing towards the key.
+- [cribs.transposition](cribs.transposition.html.md): Guide 07, Transposition detective work: every transposition is a list of positions.
+
+## Optional
+
+- [Top-level llms.txt](../llms.txt): Complete documentation index.

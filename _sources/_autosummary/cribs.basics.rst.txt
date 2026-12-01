@@ -1,0 +1,21 @@
+cribs.basics
+============
+
+.. automodule:: cribs.basics
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      caesar
+      chunks
+      columns
+      grouped
+      letters
+      ngrams
+      shift
+      show_grid
+      to_letter
+      to_number
+   

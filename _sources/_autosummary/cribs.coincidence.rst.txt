@@ -1,0 +1,15 @@
+cribs.coincidence
+=================
+
+.. automodule:: cribs.coincidence
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      average_ioc
+      friedman
+      vigenere
+      vigenere_decrypt
+   

@@ -1,0 +1,16 @@
+cribs.patterns
+==============
+
+.. automodule:: cribs.patterns
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      candidates
+      drag
+      keyword_alphabet
+      pattern
+      stacked_pairs
+   

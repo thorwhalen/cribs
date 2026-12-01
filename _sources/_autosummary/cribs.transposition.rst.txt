@@ -1,0 +1,18 @@
+cribs.transposition
+===================
+
+.. automodule:: cribs.transposition
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      block_order
+      columnar_order
+      contacts
+      key_order
+      pick
+      rail_order
+      unpick
+   

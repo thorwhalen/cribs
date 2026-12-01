@@ -1,0 +1,15 @@
+cribs.frequency
+===============
+
+.. automodule:: cribs.frequency
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      best_shift
+      by_frequency
+      chi_squared
+      substitute
+   

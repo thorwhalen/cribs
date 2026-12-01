@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html :class="{ 'dark' : darkMode === true }" data-content_root="./" lang="en" x-data="{ darkMode: $persist(window.matchMedia('(prefers-color-scheme: dark)').matches), activeSection: ''}">
+<head>
+<script>
+    (function () {
+      // Set initial color scheme
+      if ((localStorage.getItem("_x_darkMode") === "true") || (window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.classList.add("dark");
+      }
+
+      // Watch for media preference changes
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
+        localStorage.setItem("_x_darkMode", event.matches);
+        document.documentElement.classList.toggle("dark", event.matches);
+      });
+    })();
+  </script>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta charset="utf-8"/>
+<meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color"/>
+<meta content="#030711" media="(prefers-color-scheme: dark)" name="theme-color"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="index.html.md" rel="alternate" type="text/markdown"/>
+<link href="llms.txt" rel="describedby" type="text/markdown"/>
+<link href="index.html.md" rel="alternate" type="text/markdown"/>
+<link href="llms.txt" rel="describedby"/>
+<title>cribs</title>
+<meta content="cribs" property="og:title"/>
+<meta content="cribs" name="twitter:title"/>
+<link href="_static/pygments.css?v=d75fae25" rel="stylesheet" type="text/css"/>
+<link href="_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
+<link href="_static/sphinx_autodoc_typehints.css?v=057ac668" rel="stylesheet" type="text/css"/>
+<link href="_static/copybutton.css?v=76b2166b" rel="stylesheet" type="text/css"/>
+<link href="_static/epythet.css?v=4548ecbb" rel="stylesheet" type="text/css"/>
+<link href="search.html" rel="search" title="Search"/>
+<link href="genindex.html" rel="index" title="Index"/>
+<link href="api.html" rel="next" title="API reference"/>
+</head>
+<body :class="{ 'overflow-hidden': showSidebar }" class="min-h-screen font-sans antialiased bg-background text-foreground" x-data="{ showSidebar: false, showScrollTop: false }">
+<div @click.self="showSidebar = false" class="fixed inset-0 z-50 overflow-hidden bg-background/80 backdrop-blur-sm md:hidden" x-cloak="" x-show="showSidebar"></div><div class="relative flex flex-col min-h-screen" id="page"><a class="absolute top-0 left-0 z-[100] block bg-background p-4 text-xl transition -translate-x-full opacity-0 focus:translate-x-0 focus:opacity-100" href="#content">
+      Skip to content
+    </a><header class="sticky top-0 z-40 w-full border-b shadow-xs border-border bg-background/90 backdrop-blur"><div class="container flex items-center h-14">
+<div class="hidden mr-4 md:flex">
+<a class="flex items-center mr-6" href="#"><span class="hidden font-bold sm:inline-block text-clip whitespace-nowrap">cribs</span>
+</a><nav class="flex items-center gap-6 text-sm font-medium">
+<a class="transition-colors hover:text-foreground/80 text-foreground/60" href="https://github.com/thorwhalen/cribs" rel="noopener nofollow">GitHub</a>
+</nav></div><button @click="showSidebar = true" class="inline-flex items-center justify-center h-10 px-0 py-2 mr-2 text-base font-medium transition-colors rounded-md hover:text-accent-foreground hover:bg-transparent md:hidden" type="button">
+<svg aria-hidden="true" fill="currentColor" height="24" viewbox="0 96 960 960" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M152.587 825.087q-19.152 0-32.326-13.174t-13.174-32.326q0-19.152 13.174-32.326t32.326-13.174h440q19.152 0 32.326 13.174t13.174 32.326q0 19.152-13.174 32.326t-32.326 13.174h-440Zm0-203.587q-19.152 0-32.326-13.174T107.087 576q0-19.152 13.174-32.326t32.326-13.174h320q19.152 0 32.326 13.174T518.087 576q0 19.152-13.174 32.326T472.587 621.5h-320Zm0-203.587q-19.152 0-32.326-13.174t-13.174-32.326q0-19.152 13.174-32.326t32.326-13.174h440q19.152 0 32.326 13.174t13.174 32.326q0 19.152-13.174 32.326t-32.326 13.174h-440ZM708.913 576l112.174 112.174q12.674 12.674 12.674 31.826t-12.674 31.826Q808.413 764.5 789.261 764.5t-31.826-12.674l-144-144Q600 594.391 600 576t13.435-31.826l144-144q12.674-12.674 31.826-12.674t31.826 12.674q12.674 12.674 12.674 31.826t-12.674 31.826L708.913 576Z"></path>
+</svg>
+<span class="sr-only">Toggle navigation menu</span>
+</button>
+<div class="flex items-center justify-between flex-1 gap-2 sm:gap-4 md:justify-end">
+<div class="flex-1 w-full md:w-auto md:flex-none"><form @keydown.k.window.meta="$refs.search.focus()" action="search.html" class="relative flex items-center group" id="searchbox" method="get">
+<input aria-label="Search the docs" class="inline-flex items-center font-medium transition-colors bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background border border-input hover:bg-accent focus:bg-accent hover:text-accent-foreground focus:text-accent-foreground hover:placeholder-accent-foreground py-2 px-4 relative h-9 w-full justify-start rounded-[0.5rem] text-sm text-muted-foreground sm:pr-12 md:w-40 lg:w-64" id="search-input" name="q" placeholder="Search ..." type="search" x-ref="search"/>
+<kbd class="pointer-events-none absolute right-1.5 top-2 hidden h-5 select-none text-muted-foreground items-center gap-1 rounded border border-border bg-muted px-1.5 font-mono text-[10px] font-medium opacity-100 sm:flex group-hover:bg-accent group-hover:text-accent-foreground">
+<span class="text-xs">⌘</span>
+    K
+  </kbd>
+</form>
+</div>
+<nav class="flex items-center gap-1">
+<button @click="darkMode = !darkMode" class="relative inline-flex items-center justify-center px-0 text-sm font-medium transition-colors rounded-md hover:bg-accent hover:text-accent-foreground h-9 w-9" title="Toggle color scheme" type="button">
+<svg class="absolute transition-all scale-100 rotate-0 dark:-rotate-90 dark:scale-0" fill="currentColor" height="16" viewbox="0 96 960 960" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M480 685q45.456 0 77.228-31.772Q589 621.456 589 576q0-45.456-31.772-77.228Q525.456 467 480 467q-45.456 0-77.228 31.772Q371 530.544 371 576q0 45.456 31.772 77.228Q434.544 685 480 685Zm0 91q-83 0-141.5-58.5T280 576q0-83 58.5-141.5T480 376q83 0 141.5 58.5T680 576q0 83-58.5 141.5T480 776ZM80 621.5q-19.152 0-32.326-13.174T34.5 576q0-19.152 13.174-32.326T80 530.5h80q19.152 0 32.326 13.174T205.5 576q0 19.152-13.174 32.326T160 621.5H80Zm720 0q-19.152 0-32.326-13.174T754.5 576q0-19.152 13.174-32.326T800 530.5h80q19.152 0 32.326 13.174T925.5 576q0 19.152-13.174 32.326T880 621.5h-80Zm-320-320q-19.152 0-32.326-13.174T434.5 256v-80q0-19.152 13.174-32.326T480 130.5q19.152 0 32.326 13.174T525.5 176v80q0 19.152-13.174 32.326T480 301.5Zm0 720q-19.152 0-32.326-13.17Q434.5 995.152 434.5 976v-80q0-19.152 13.174-32.326T480 850.5q19.152 0 32.326 13.174T525.5 896v80q0 19.152-13.174 32.33-13.174 13.17-32.326 13.17ZM222.174 382.065l-43-42Q165.5 327.391 166 308.239t13.174-33.065q13.435-13.674 32.587-13.674t32.065 13.674l42.239 43q12.674 13.435 12.555 31.706-.12 18.272-12.555 31.946-12.674 13.674-31.445 13.413-18.772-.261-32.446-13.174Zm494 494.761-42.239-43q-12.674-13.435-12.674-32.087t12.674-31.565Q686.609 756.5 705.38 757q18.772.5 32.446 13.174l43 41.761Q794.5 824.609 794 843.761t-13.174 33.065Q767.391 890.5 748.239 890.5t-32.065-13.674Zm-42-494.761Q660.5 369.391 661 350.62q.5-18.772 13.174-32.446l41.761-43Q728.609 261.5 747.761 262t33.065 13.174q13.674 13.435 13.674 32.587t-13.674 32.065l-43 42.239q-13.435 12.674-31.706 12.555-18.272-.12-31.946-12.555Zm-495 494.761Q165.5 863.391 165.5 844.239t13.674-32.065l43-42.239q13.435-12.674 32.087-12.674t31.565 12.674Q299.5 782.609 299 801.38q-.5 18.772-13.174 32.446l-41.761 43Q231.391 890.5 212.239 890t-33.065-13.174ZM480 576Z"></path>
+</svg>
+<svg class="absolute transition-all scale-0 rotate-90 dark:rotate-0 dark:scale-100" fill="currentColor" height="16" viewbox="0 96 960 960" width="16" xmlns="http://www.w3.org/2000/svg">
+<path d="M480 936q-151 0-255.5-104.5T120 576q0-138 90-239.5T440 218q25-3 39 18t-1 44q-17 26-25.5 55t-8.5 61q0 90 63 153t153 63q31 0 61.5-9t54.5-25q21-14 43-1.5t19 39.5q-14 138-117.5 229T480 936Zm0-80q88 0 158-48.5T740 681q-20 5-40 8t-40 3q-123 0-209.5-86.5T364 396q0-20 3-40t8-40q-78 32-126.5 102T200 576q0 116 82 198t198 82Zm-10-270Z"></path>
+</svg>
+</button>
+</nav>
+</div>
+</div>
+</header>
+<div class="flex-1"><div class="container md:grid md:grid-cols-[220px_minmax(0,1fr)] md:gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-10"><aside :aria-hidden="!showSidebar" :class="{ 'translate-x-0': showSidebar }" class="fixed inset-y-0 left-0 md:top-14 z-50 md:z-30 bg-background md:bg-transparent transition-all duration-100 -translate-x-full md:translate-x-0 ml-0 p-6 md:p-0 md:-ml-2 md:h-[calc(100vh-3.5rem)] w-5/6 md:w-full overflow-y-auto border-r border-border md:sticky" id="left-sidebar">
+<a class="justify-start text-sm md:!hidden bg-background" href="#"><span class="font-bold text-clip whitespace-nowrap">cribs</span>
+</a>
+<div class="relative overflow-hidden md:overflow-auto my-4 md:my-0">
+<div class="overflow-y-auto h-full w-full relative pr-6"><nav class="flex md:hidden flex-col font-medium mt-4">
+<a href="https://github.com/thorwhalen/cribs" rel="nofollow noopener">GitHub</a>
+</nav><nav class="table w-full min-w-full my-6 lg:my-8">
+<ul>
+<li class="toctree-l1" x-data="{ expanded: $el.classList.contains('current') ? true : false }"><a :class="{ 'expanded' : expanded }" @click="expanded = !expanded" class="reference internal expandable" href="api.html">API reference<button @click.prevent.stop="expanded = !expanded" type="button" x-cloak=""><span class="sr-only"></span><svg fill="currentColor" height="18px" stroke="none" viewbox="0 0 24 24" width="18px" xmlns="http://www.w3.org/2000/svg"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg></button></a><ul x-cloak="" x-show="expanded">
+<li class="toctree-l2" x-data="{ expanded: $el.classList.contains('current') ? true : false }"><a :class="{ 'expanded' : expanded }" @click="expanded = !expanded" class="reference internal expandable" href="_autosummary/cribs.html">cribs<button @click.prevent.stop="expanded = !expanded" type="button" x-cloak=""><span class="sr-only"></span><svg fill="currentColor" height="18px" stroke="none" viewbox="0 0 24 24" width="18px" xmlns="http://www.w3.org/2000/svg"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg></button></a><ul x-cloak="" x-show="expanded">
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/cribs.basics.html">cribs.basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/cribs.coincidence.html">cribs.coincidence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/cribs.data.html">cribs.data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/cribs.frequency.html">cribs.frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/cribs.keys.html">cribs.keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/cribs.pairs.html">cribs.pairs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/cribs.patterns.html">cribs.patterns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/cribs.scoring.html">cribs.scoring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="_autosummary/cribs.transposition.html">cribs.transposition</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+<button @click="showSidebar = false" class="absolute md:hidden right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100" type="button">
+<svg class="h-4 w-4" fill="currentColor" height="24" stroke="none" viewbox="0 96 960 960" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M480 632 284 828q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536 576l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480 632Z"></path>
+</svg>
+</button>
+</aside>
+<main class="relative py-6 lg:gap-10 lg:py-8 xl:grid xl:grid-cols-[1fr_300px]">
+<div class="w-full min-w-0 mx-auto">
+<div id="content" role="main">
+
+<section id="cribs">
+<h1>cribs<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#cribs">¶</a></h1>
+<p>The companion package of the book <em>Cryptanalysis guides for young codebreakers</em>: short functions that break classical ciphers, standard library only.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="n">pip</span> <span class="n">install</span> <span class="n">cribs</span>
+</span></code></pre></div>
+</div>
+<p>(In a Colab or Jupyter notebook: <code class="docutils literal notranslate"><span class="pre">%pip</span> <span class="pre">install</span> <span class="pre">cribs</span></code>. Note the <strong>s</strong>: <code class="docutils literal notranslate"><span class="pre">crib</span></code> on PyPI is an unrelated package.)</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="kn">import</span><span class="w"> </span><span class="nn">cribs</span>
+</span><span id="line-2">
+</span><span id="line-3"><span class="n">t</span> <span class="o">=</span> <span class="n">cribs</span><span class="o">.</span><span class="n">caesar</span><span class="p">(</span><span class="s2">"MEETMEATTHEOLDMILL"</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>    <span class="c1"># 'PHHWPHDWWKHROGPLOO'</span>
+</span><span id="line-4"><span class="n">cribs</span><span class="o">.</span><span class="n">best_shift</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>                           <span class="c1"># 3: the key whose decryption looks most like English</span>
+</span><span id="line-5"><span class="n">cribs</span><span class="o">.</span><span class="n">caesar</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="o">-</span><span class="mi">3</span><span class="p">)</span>                           <span class="c1"># 'MEETMEATTHEOLDMILL'</span>
+</span></code></pre></div>
+</div>
+<section id="what-is-in-it">
+<h2>What is in it<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#what-is-in-it" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#what-is-in-it'">¶</a></h2>
+<p>Every function is spelled out, and explained, in the book: the book prints the package’s own source, so what you read is what you run. Each module is one chapter, but <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">cribs</span></code> gives you everything, so you never need more than <code class="docutils literal notranslate"><span class="pre">cribs.&lt;name&gt;</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Module</p></th>
+<th class="head"><p>Chapter</p></th>
+<th class="head"><p>Functions</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">basics</span></code></p></td>
+<td><p>Python for codebreakers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">chunks</span></code>, <code class="docutils literal notranslate"><span class="pre">grouped</span></code>, <code class="docutils literal notranslate"><span class="pre">show_grid</span></code>, <code class="docutils literal notranslate"><span class="pre">columns</span></code>, <code class="docutils literal notranslate"><span class="pre">ngrams</span></code>, <code class="docutils literal notranslate"><span class="pre">letters</span></code>, <code class="docutils literal notranslate"><span class="pre">ALPHABET</span></code>, <code class="docutils literal notranslate"><span class="pre">to_number</span></code>, <code class="docutils literal notranslate"><span class="pre">to_letter</span></code>, <code class="docutils literal notranslate"><span class="pre">shift</span></code>, <code class="docutils literal notranslate"><span class="pre">caesar</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">clues</span></code></p></td>
+<td><p>01 Reading the clues</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">symbols</span></code>, <code class="docutils literal notranslate"><span class="pre">divisors</span></code>, <code class="docutils literal notranslate"><span class="pre">ioc</span></code>, <code class="docutils literal notranslate"><span class="pre">doubled_pairs</span></code>, <code class="docutils literal notranslate"><span class="pre">bars</span></code>, <code class="docutils literal notranslate"><span class="pre">clues</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frequency</span></code></p></td>
+<td><p>02 Frequency analysis</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ENGLISH</span></code>, <code class="docutils literal notranslate"><span class="pre">chi_squared</span></code>, <code class="docutils literal notranslate"><span class="pre">best_shift</span></code>, <code class="docutils literal notranslate"><span class="pre">substitute</span></code>, <code class="docutils literal notranslate"><span class="pre">by_frequency</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">keys</span></code></p></td>
+<td><p>03 Keys and brute force</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">affine</span></code>, <code class="docutils literal notranslate"><span class="pre">affine_decrypt</span></code>, <code class="docutils literal notranslate"><span class="pre">affine_keys</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">coincidence</span></code></p></td>
+<td><p>04 Index of coincidence</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vigenere</span></code>, <code class="docutils literal notranslate"><span class="pre">vigenere_decrypt</span></code>, <code class="docutils literal notranslate"><span class="pre">average_ioc</span></code>, <code class="docutils literal notranslate"><span class="pre">friedman</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">repeats</span></code></p></td>
+<td><p>05 Repeats and key length</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">where</span></code>, <code class="docutils literal notranslate"><span class="pre">repeats</span></code>, <code class="docutils literal notranslate"><span class="pre">gaps</span></code>, <code class="docutils literal notranslate"><span class="pre">factor_table</span></code>, <code class="docutils literal notranslate"><span class="pre">find_key</span></code>, <code class="docutils literal notranslate"><span class="pre">beaufort</span></code>, <code class="docutils literal notranslate"><span class="pre">autokey_decrypt</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">patterns</span></code></p></td>
+<td><p>06 Cribs and patterns</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pattern</span></code>, <code class="docutils literal notranslate"><span class="pre">candidates</span></code>, <code class="docutils literal notranslate"><span class="pre">keyword_alphabet</span></code>, <code class="docutils literal notranslate"><span class="pre">drag</span></code>, <code class="docutils literal notranslate"><span class="pre">stacked_pairs</span></code>, <code class="docutils literal notranslate"><span class="pre">WORDS</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transposition</span></code></p></td>
+<td><p>07 Transposition detective work</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pick</span></code>, <code class="docutils literal notranslate"><span class="pre">unpick</span></code>, <code class="docutils literal notranslate"><span class="pre">key_order</span></code>, <code class="docutils literal notranslate"><span class="pre">rail_order</span></code>, <code class="docutils literal notranslate"><span class="pre">columnar_order</span></code>, <code class="docutils literal notranslate"><span class="pre">block_order</span></code>, <code class="docutils literal notranslate"><span class="pre">CONTACTS</span></code>, <code class="docutils literal notranslate"><span class="pre">contacts</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scoring</span></code></p></td>
+<td><p>08 Scoring and hill climbing</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">make_scores</span></code>, <code class="docutils literal notranslate"><span class="pre">QUADGRAMS</span></code>, <code class="docutils literal notranslate"><span class="pre">FLOOR</span></code>, <code class="docutils literal notranslate"><span class="pre">fitness</span></code>, <code class="docutils literal notranslate"><span class="pre">swapped</span></code>, <code class="docutils literal notranslate"><span class="pre">uphill</span></code>, <code class="docutils literal notranslate"><span class="pre">annealing</span></code>, <code class="docutils literal notranslate"><span class="pre">climb</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pairs</span></code></p></td>
+<td><p>09 Two letters at a time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">square</span></code>, <code class="docutils literal notranslate"><span class="pre">polybius</span></code>, <code class="docutils literal notranslate"><span class="pre">row_col</span></code>, <code class="docutils literal notranslate"><span class="pre">cell</span></code>, <code class="docutils literal notranslate"><span class="pre">playfair_pair</span></code>, <code class="docutils literal notranslate"><span class="pre">playfair</span></code>, <code class="docutils literal notranslate"><span class="pre">playfair_ready</span></code>, <code class="docutils literal notranslate"><span class="pre">hill</span></code>, <code class="docutils literal notranslate"><span class="pre">hill_inverse</span></code>, <code class="docutils literal notranslate"><span class="pre">hill_crib</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>The rules the code keeps, because its readers are 11 to 13: no classes, no dependencies, every function at most 7 lines (a test checks it), and each function built from earlier ones. Texts are cleaned once with <code class="docutils literal notranslate"><span class="pre">letters</span></code> (capitals A to Z only), and every other function expects that.</p>
+</section>
+<section id="a-bigger-example-a-substitution-cracked-by-simulated-annealing">
+<h2>A bigger example: a substitution cracked by simulated annealing<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#a-bigger-example-a-substitution-cracked-by-simulated-annealing" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#a-bigger-example-a-substitution-cracked-by-simulated-annealing'">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+</span><span id="line-2"><span class="kn">import</span><span class="w"> </span><span class="nn">cribs</span>
+</span><span id="line-3">
+</span><span id="line-4"><span class="n">plain</span> <span class="o">=</span> <span class="n">cribs</span><span class="o">.</span><span class="n">letters</span><span class="p">(</span><span class="s2">"The old lighthouse keeper had kept a diary for forty years ..."</span><span class="p">)</span>  <span class="c1"># a few hundred letters</span>
+</span><span id="line-5"><span class="n">secret</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">cribs</span><span class="o">.</span><span class="n">ALPHABET</span><span class="p">,</span> <span class="mi">26</span><span class="p">))</span>
+</span><span id="line-6"><span class="n">cipher</span> <span class="o">=</span> <span class="n">cribs</span><span class="o">.</span><span class="n">substitute</span><span class="p">(</span><span class="n">plain</span><span class="p">,</span> <span class="n">cribs</span><span class="o">.</span><span class="n">ALPHABET</span><span class="p">,</span> <span class="n">secret</span><span class="p">)</span>
+</span><span id="line-7">
+</span><span id="line-8"><span class="n">decrypt</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">text</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="n">cribs</span><span class="o">.</span><span class="n">substitute</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">cribs</span><span class="o">.</span><span class="n">ALPHABET</span><span class="p">)</span>
+</span><span id="line-9"><span class="n">start</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">cribs</span><span class="o">.</span><span class="n">ALPHABET</span><span class="p">,</span> <span class="mi">26</span><span class="p">))</span>
+</span><span id="line-10"><span class="n">key</span><span class="p">,</span> <span class="n">score</span> <span class="o">=</span> <span class="n">cribs</span><span class="o">.</span><span class="n">climb</span><span class="p">(</span><span class="n">cipher</span><span class="p">,</span> <span class="n">decrypt</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">accept</span><span class="o">=</span><span class="n">cribs</span><span class="o">.</span><span class="n">annealing</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">8000</span><span class="p">)</span>
+</span><span id="line-11"><span class="nb">print</span><span class="p">(</span><span class="n">decrypt</span><span class="p">(</span><span class="n">cipher</span><span class="p">,</span> <span class="n">key</span><span class="p">))</span>
+</span></code></pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">climb</span></code> takes the decryption, the move and the acceptance rule as arguments, so hill climbing (<code class="docutils literal notranslate"><span class="pre">accept=cribs.uphill</span></code>, the default) and simulated annealing are one function with two rules. Run it a few times: a single climb does not always reach the top.</p>
+</section>
+<section id="where-the-tables-come-from">
+<h2>Where the tables come from<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#where-the-tables-come-from" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#where-the-tables-come-from'">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">QUADGRAMS</span></code>, <code class="docutils literal notranslate"><span class="pre">FLOOR</span></code> and <code class="docutils literal notranslate"><span class="pre">WORDS</span></code> are counted from twelve public-domain novels from Project Gutenberg (Wells, Stevenson, Collins, Grahame, Stoker, Buchan, Austen, Dickens, Doyle and Nesbit; every author died before 1956). Only counts are kept: no book text is in the package. <code class="docutils literal notranslate"><span class="pre">tools/build_data.py</span></code> downloads the novels and rebuilds <code class="docutils literal notranslate"><span class="pre">cribs/data/quadgrams.txt.gz</span></code> and <code class="docutils literal notranslate"><span class="pre">cribs/data/words.txt.gz</span></code> byte for byte:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="n">python</span> <span class="n">tools</span><span class="o">/</span><span class="n">build_data</span><span class="o">.</span><span class="n">py</span> <span class="o">/</span><span class="n">some</span><span class="o">/</span><span class="n">scratch</span><span class="o">/</span><span class="n">folder</span>
+</span></code></pre></div>
+</div>
+<p>The quadgram table is what <code class="docutils literal notranslate"><span class="pre">cribs.make_scores</span></code> gives on the novels: about 4.8 million quadgrams counted, the 56,451 different ones seen at least twice kept, and a floor of -7.68 for a quadgram never seen. <code class="docutils literal notranslate"><span class="pre">WORDS</span></code> is the 5,000 commonest words, commonest first.</p>
+</section>
+<section id="tests">
+<h2>Tests<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#tests" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#tests'">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="n">pytest</span>                  <span class="c1"># every worked example of the book's nine guides, and the short-function rule</span>
+</span><span id="line-2"><span class="n">pytest</span> <span class="o">-</span><span class="n">m</span> <span class="s2">"not slow"</span>    <span class="c1"># the same without hill_crib's 456,976 tries (a few seconds)</span>
+</span></code></pre></div>
+</div>
+</section>
+<section id="licence">
+<h2>Licence<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#licence" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#licence'">¶</a></h2>
+<p>MIT.</p>
+<p class="epythet-aggregates">This documentation as a single file: <a href="cribs.md">cribs.md</a> (Markdown, for agents).</p>
+
+</section>
+</section>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-01 10:31 UTC from <a href="https://github.com/thorwhalen/cribs/commit/1169d2d0558829d99164fc19ceba30d680459c5a">1169d2d</a> (main) · cribs 0.1.0 · <a href="about-this-build.html">about this build</a></p>
+</div></div><aside class="hidden text-sm xl:block" id="right-sidebar">
+<div class="sticky top-16 -mt-10 max-h-[calc(100vh-5rem)] h-full overflow-y-auto pt-6 space-y-2"><p class="font-medium">On this page</p>
+<ul>
+<li><a :data-current="activeSection === '#what-is-in-it'" class="reference internal" href="#what-is-in-it">What is in it</a></li>
+<li><a :data-current="activeSection === '#a-bigger-example-a-substitution-cracked-by-simulated-annealing'" class="reference internal" href="#a-bigger-example-a-substitution-cracked-by-simulated-annealing">A bigger example: a substitution cracked by simulated annealing</a></li>
+<li><a :data-current="activeSection === '#where-the-tables-come-from'" class="reference internal" href="#where-the-tables-come-from">Where the tables come from</a></li>
+<li><a :data-current="activeSection === '#tests'" class="reference internal" href="#tests">Tests</a></li>
+<li><a :data-current="activeSection === '#licence'" class="reference internal" href="#licence">Licence</a></li>
+</ul>
+</div>
+</aside>
+</main>
+</div>
+</div><footer class="py-6 border-t border-border md:py-0">
+<div class="container flex flex-col items-center justify-between gap-4 md:h-24 md:flex-row">
+<div class="flex flex-col items-center gap-4 px-8 md:flex-row md:gap-2 md:px-0">
+<p class="text-sm leading-loose text-center text-muted-foreground md:text-left"></p>
+</div>
+</div>
+</footer>
+</div>
+<script src="_static/documentation_options.js?v=01f34227"></script>
+<script src="_static/doctools.js?v=fd6eb6e6"></script>
+<script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+<script src="_static/clipboard.min.js?v=a7894cd8"></script>
+<script src="_static/copybutton.js?v=fd10adb8"></script>
+<script defer="defer" src="_static/theme.js?v=49cc6205"></script>
+</body>
+</html>

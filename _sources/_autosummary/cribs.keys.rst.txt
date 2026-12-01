@@ -1,0 +1,14 @@
+cribs.keys
+==========
+
+.. automodule:: cribs.keys
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      affine
+      affine_decrypt
+      affine_keys
+   

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "built_at": "2026-12-01T10:31:51Z",
+  "package": {
+    "name": "cribs",
+    "version": "0.1.0",
+    "display_name": "cribs",
+    "source": "pyproject.toml"
+  },
+  "git": {
+    "available": true,
+    "commit": "1169d2d0558829d99164fc19ceba30d680459c5a",
+    "short_commit": "1169d2d",
+    "branch": "main",
+    "tags": [],
+    "dirty": false,
+    "remote_url": "https://github.com/thorwhalen/cribs",
+    "commit_url": "https://github.com/thorwhalen/cribs/commit/1169d2d0558829d99164fc19ceba30d680459c5a",
+    "error": null
+  },
+  "ci": {
+    "provider": "github",
+    "repository": "thorwhalen/cribs",
+    "sha": "1169d2d0558829d99164fc19ceba30d680459c5a",
+    "sha_in_history": true,
+    "ref": "refs/heads/main",
+    "ref_name": "main",
+    "run_id": "46627223968",
+    "run_url": "https://github.com/thorwhalen/cribs/actions/runs/46627223968",
+    "server_url": "https://github.com"
+  },
+  "tools": {
+    "epythet": "0.2.25",
+    "sphinx": "9.1.1",
+    "docutils": "0.22.4",
+    "python": "3.12.16"
+  },
+  "config": {
+    "theme": "auto",
+    "html_theme": "sphinxawesome_theme",
+    "accent": "#4d4b9e",
+    "mode": "auto",
+    "api_generator": "autosummary",
+    "ignore": [
+      "tests/",
+      "scrap/",
+      "examples/"
+    ],
+    "agent_outputs": true,
+    "aggregates": [
+      "md"
+    ],
+    "ai_artifacts": true,
+    "provenance": true,
+    "docs_dir": "docsrc"
+  },
+  "site": {
+    "modules_documented": 10,
+    "objects_documented": 112
+  },
+  "pypi": {
+    "checked": true,
+    "latest": "0.1.1",
+    "relation": "behind",
+    "error": null
+  },
+  "reproduce": "git clone https://github.com/thorwhalen/cribs && cd cribs\ngit checkout 1169d2d0558829d99164fc19ceba30d680459c5a\npip install \"epythet==0.2.25\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "warnings": [],
+  "alignment": {
+    "aligned": false,
+    "notes": [
+      "The documented version (0.1.0) is behind the latest release on PyPI (0.1.1): `pip install cribs` gives newer code than these docs describe."
+    ]
+  }
+}

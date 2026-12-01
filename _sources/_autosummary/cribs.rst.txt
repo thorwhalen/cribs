@@ -1,0 +1,88 @@
+﻿cribs
+=====
+
+.. automodule:: cribs
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      chunks
+      grouped
+      show_grid
+      columns
+      ngrams
+      letters
+      to_number
+      to_letter
+      shift
+      caesar
+      symbols
+      divisors
+      ioc
+      doubled_pairs
+      bars
+      clues
+      chi_squared
+      best_shift
+      substitute
+      by_frequency
+      affine
+      affine_decrypt
+      affine_keys
+      vigenere
+      vigenere_decrypt
+      average_ioc
+      friedman
+      where
+      repeats
+      gaps
+      factor_table
+      find_key
+      beaufort
+      autokey_decrypt
+      pattern
+      candidates
+      keyword_alphabet
+      drag
+      stacked_pairs
+      pick
+      unpick
+      key_order
+      rail_order
+      columnar_order
+      block_order
+      contacts
+      make_scores
+      fitness
+      swapped
+      uphill
+      annealing
+      climb
+      square
+      polybius
+      row_col
+      cell
+      playfair_pair
+      playfair
+      playfair_ready
+      hill
+      hill_inverse
+      hill_crib
+   
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   basics
+   coincidence
+   data
+   frequency
+   keys
+   pairs
+   patterns
+   scoring
+   transposition

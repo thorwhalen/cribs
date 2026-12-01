@@ -1,0 +1,6 @@
+cribs.data
+==========
+
+.. automodule:: cribs.data
+
+   

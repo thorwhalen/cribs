@@ -1,0 +1,21 @@
+cribs.pairs
+===========
+
+.. automodule:: cribs.pairs
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      cell
+      hill
+      hill_crib
+      hill_inverse
+      playfair
+      playfair_pair
+      playfair_ready
+      polybius
+      row_col
+      square
+   

@@ -1,0 +1,17 @@
+cribs.scoring
+=============
+
+.. automodule:: cribs.scoring
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      annealing
+      climb
+      fitness
+      make_scores
+      swapped
+      uphill
+   
