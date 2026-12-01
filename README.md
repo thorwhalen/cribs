@@ -61,7 +61,7 @@ print(decrypt(cipher, key))
 python tools/build_data.py /some/scratch/folder
 ```
 
-The quadgram table is exactly what `cribs.make_scores` gives on the novels: about 4.8 million quadgrams, 68,898 different ones, and a floor of -7.68 for a quadgram never seen. `WORDS` is the 5,000 commonest words, commonest first.
+The quadgram table is what `cribs.make_scores` gives on the novels: about 4.8 million quadgrams counted, the 56,451 different ones seen at least twice kept, and a floor of -7.68 for a quadgram never seen. `WORDS` is the 5,000 commonest words, commonest first.
 
 ## Tests
 

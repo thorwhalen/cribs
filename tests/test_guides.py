@@ -202,6 +202,10 @@ def test_08_scores():
     assert round(cribs.FLOOR, 2) == -7.68
     assert round(cribs.fitness("THEWINDBLEW"), 2) == -32.46
     assert round(cribs.fitness("WTNHBIEDLWE"), 2) == -56.39
+    key = "QWERTYUIOPASDFGHJKLZXCVBNM"
+    per_quadgram = lambda t: round(cribs.fitness(t) / (len(t) - 3), 2)  # noqa: E731
+    assert per_quadgram(DIARY_08) == -4.04
+    assert per_quadgram(cribs.substitute(DIARY_08, cribs.ALPHABET, key)) == -7.35
     scores, floor = cribs.make_scores("ABCDABCD")
     assert set(scores) == {"ABCD", "BCDA", "CDAB", "DABC"} and floor < min(scores.values())
 

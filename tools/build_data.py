@@ -7,9 +7,10 @@ there), strips Gutenberg's header and footer, and writes ``cribs/data/quadgrams.
 ``cribs/data/words.txt.gz``. Only counts are kept: no book text enters the package. The
 archives are written with ``mtime=0``, so the same novels always give the same bytes.
 
-The quadgram table is exactly what ``cribs.make_scores`` counts (every quadgram, with the
-total), stored as counts; ``cribs/data.py`` turns them into log10 scores on import. The
-word table holds the commonest words, most frequent first.
+The quadgram table holds what ``cribs.make_scores`` counts, stored as counts with their total
+(``cribs/data.py`` turns them into log10 scores on import), keeping the quadgrams seen at least
+twice: a quadgram seen once in 4.8 million is noise, and the floor scores it almost the same.
+The word table holds the commonest words, most frequent first.
 """
 
 from __future__ import annotations
@@ -40,6 +41,7 @@ BOOKS = {
 MIRROR = "https://gutenberg.pglaf.org"  # www.gutenberg.org often refuses scripted downloads
 PATH = "/cache/epub/{id}/pg{id}.txt"
 OUT = Path(__file__).resolve().parent.parent / "cribs" / "data"
+MIN_QUADGRAM_COUNT = 2
 TOP_WORDS = 30_000
 MIN_WORD_COUNT = 2
 
@@ -74,15 +76,16 @@ def write_tables(quadgrams: Counter, words: Counter, *, out: Path = OUT) -> str:
     """Write the two gzipped tables and say what was written."""
     out.mkdir(parents=True, exist_ok=True)
     total = sum(quadgrams.values())
+    kept = {g: c for g, c in quadgrams.items() if c >= MIN_QUADGRAM_COUNT}
     with gzip.GzipFile(out / "quadgrams.txt.gz", "wb", mtime=0) as f:
         f.write(f"#total\t{total}\n".encode())
-        for gram in sorted(quadgrams):
-            f.write(f"{gram}\t{quadgrams[gram]}\n".encode())
+        for gram in sorted(kept):
+            f.write(f"{gram}\t{kept[gram]}\n".encode())
     top = [(w, c) for w, c in words.most_common(TOP_WORDS) if c >= MIN_WORD_COUNT]
     with gzip.GzipFile(out / "words.txt.gz", "wb", mtime=0) as f:
         for w, c in top:
             f.write(f"{w}\t{c}\n".encode())
-    return f"{total} quadgrams ({len(quadgrams)} different); {len(top)} words"
+    return f"{total} quadgrams, {len(kept)} kept (seen at least {MIN_QUADGRAM_COUNT} times); {len(top)} words"
 
 
 def main() -> None:

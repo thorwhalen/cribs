@@ -1,7 +1,8 @@
 """The two tables that come with cribs, read once on import (the book does not spell this out).
 
 Both were counted by ``tools/build_data.py`` from twelve public-domain novels: the quadgram
-table is what ``make_scores`` gives on them (every quadgram, scored as log10 of its share), and
+table is what ``make_scores`` gives on them (each quadgram scored as log10 of its share; those
+seen only once are left to the floor), and
 ``WORDS`` holds the 5,000 commonest words, most frequent first.
 """
 
@@ -24,7 +25,7 @@ def _quadgrams():
     return {g: log10(int(c) / total) for g, c in rows}, log10(0.1 / total)
 
 
-# Every quadgram counted in the novels, with its score, and the floor for one never seen.
+# The quadgrams of the novels with their scores, and the floor for one never seen.
 QUADGRAMS, FLOOR = _quadgrams()
 # The 5,000 commonest words in the novels, commonest first.
 WORDS = [w for w, _ in _rows("words.txt.gz")[:COMMON_WORDS]]
