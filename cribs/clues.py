@@ -38,6 +38,6 @@ def clues(text):
     return {"symbols": symbols(text),
             "length": len(t),
             "divisors": divisors(len(t)),
-            "commonest": Counter(t).most_common(6),
+            "commonest": Counter(t).most_common(4),
             "ioc": round(ioc(t), 3),
             "doubled pairs": doubled_pairs(t)}
